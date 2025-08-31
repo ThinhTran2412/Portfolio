@@ -7,6 +7,8 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <link rel="icon" type="image/png" href="img/logo.png">
 </head>
 <body>
     <nav class="navbar">
@@ -91,6 +93,22 @@
                         <i class="fas fa-database"></i>
                         <span>SQL</span>
                     </div>
+                    <div class="skill-item" data-aos="zoom-in" data-aos-delay="450">
+                        <i class="fab fa-react"></i>
+                        <span>React</span>
+                    </div>
+                    <div class="skill-item" data-aos="zoom-in" data-aos-delay="500">
+                        <i class="fas fa-bolt"></i>
+                        <span>Vite</span>
+                    </div>
+                    <div class="skill-item" data-aos="zoom-in" data-aos-delay="550">
+                        <i class="fab fa-css3"></i>
+                        <span>Tailwind</span>
+                    </div>
+                    <div class="skill-item" data-aos="zoom-in" data-aos-delay="600">
+                        <i class="fas fa-file-code"></i>
+                        <span>Swagger</span>
+                    </div>
                 </div>
             </div>
         </div>
@@ -102,7 +120,18 @@
             <div class="project-grid">
                 <div class="project-card" data-aos="flip-left">
                     <div class="project-image">
-                        <img src="img/MAEpic.png" alt="Project 1">
+                        <div class="image-carousel">
+                            <img src="img/MAEpic.png" alt="Project 1" class="carousel-image active">
+                            <img src="img/MAEpic.png" alt="Project 1" class="carousel-image">
+                            <img src="img/MAEpic.png" alt="Project 1" class="carousel-image">
+                            <button class="carousel-btn prev-btn"><i class="fas fa-chevron-left"></i></button>
+                            <button class="carousel-btn next-btn"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                        <div class="carousel-dots">
+                            <span class="dot active" data-index="0"></span>
+                            <span class="dot" data-index="1"></span>
+                            <span class="dot" data-index="2"></span>
+                        </div>
                     </div>
                     <div class="project-content">
                         <h3>Math Function Calculator</h3>
@@ -120,7 +149,18 @@
 
                 <div class="project-card" data-aos="flip-left" data-aos-delay="100">
                     <div class="project-image">
-                        <img src="img/TopOfGame.png" alt="Project 2">
+                        <div class="image-carousel">
+                            <img src="img/TopOfGame.png" alt="Project 2" class="carousel-image active">
+                            <img src="img/TopOfGame.png" alt="Project 2" class="carousel-image">
+                            <img src="img/TopOfGame.png" alt="Project 2" class="carousel-image">
+                            <button class="carousel-btn prev-btn"><i class="fas fa-chevron-left"></i></button>
+                            <button class="carousel-btn next-btn"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                        <div class="carousel-dots">
+                            <span class="dot active" data-index="0"></span>
+                            <span class="dot" data-index="1"></span>
+                            <span class="dot" data-index="2"></span>
+                        </div>
                     </div>
                     <div class="project-content">
                         <h3>TopGame Review Platform</h3>
@@ -140,7 +180,18 @@
 
                 <div class="project-card" data-aos="flip-left" data-aos-delay="200">
                     <div class="project-image">
-                        <img src="img/Topplace.png" alt="Project 3">
+                        <div class="image-carousel">
+                            <img src="img/Topplace.png" alt="Project 3" class="carousel-image active">
+                            <img src="img/Topplace.png" alt="Project 3" class="carousel-image">
+                            <img src="img/Topplace.png" alt="Project 3" class="carousel-image">
+                            <button class="carousel-btn prev-btn"><i class="fas fa-chevron-left"></i></button>
+                            <button class="carousel-btn next-btn"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                        <div class="carousel-dots">
+                            <span class="dot active" data-index="0"></span>
+                            <span class="dot" data-index="1"></span>
+                            <span class="dot" data-index="2"></span>
+                        </div>
                     </div>
                     <div class="project-content">
                         <h3>Vietnam Travel Guide</h3>
@@ -159,7 +210,18 @@
 
                 <div class="project-card" data-aos="flip-left" data-aos-delay="300">
                     <div class="project-image">
-                        <img src="img/javalab.png" alt="Project 4">
+                        <div class="image-carousel">
+                            <img src="img/javalab.png" alt="Project 4" class="carousel-image active">
+                            <img src="img/javalab.png" alt="Project 4" class="carousel-image">
+                            <img src="img/javalab.png" alt="Project 4" class="carousel-image">
+                            <button class="carousel-btn prev-btn"><i class="fas fa-chevron-left"></i></button>
+                            <button class="carousel-btn next-btn"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                        <div class="carousel-dots">
+                            <span class="dot active" data-index="0"></span>
+                            <span class="dot" data-index="1"></span>
+                            <span class="dot" data-index="2"></span>
+                        </div>
                     </div>
                     <div class="project-content">
                         <h3>Student Management System</h3>
@@ -180,19 +242,34 @@
 
     <section id="contact" class="contact">
         <div class="container" data-aos="fade-up">
-            <h2>Contact Me</h2>
-            <form class="contact-form">
-                <input type="text" placeholder="Name" required>
-                <input type="email" placeholder="Email" required>
-                <textarea placeholder="Message" required></textarea>
-                <button type="submit" class="submit-btn">Send Message</button>
-            </form>
+            <h2>Liên hệ với tôi</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-user"></i>
+                    <span><strong>Tên:</strong> Trần Thái Thịnh</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span><strong>Số điện thoại:</strong> 0348064033</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span><strong>Email:</strong> thinhtt2412@gmail.com</span>
+                </div>
+            </div>
         </div>
     </section>
 
+    <!-- Floating Zalo Icon -->
+    <div class="floating-zalo">
+        <a href="https://zalo.me/0338606577" target="_blank">
+            <img src="img/zalo.png" alt="Zalo" class="zalo-icon">
+        </a>
+    </div>
+
     <footer>
         <div class="social-links">
-            <a href="#"><i class="fab fa-github"></i></a>
+            <a href="https://github.com/ThinhTran2412" target="_blank"><i class="fab fa-github"></i></a>
             <a href="#"><i class="fab fa-linkedin"></i></a>
             <a href="#"><i class="fab fa-twitter"></i></a>
         </div>

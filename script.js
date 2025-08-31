@@ -31,6 +31,66 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     });
 });
 
+// Image Carousel Functionality
+function initCarousels() {
+    const carousels = document.querySelectorAll('.image-carousel');
+    
+    carousels.forEach((carousel, carouselIndex) => {
+        const images = carousel.querySelectorAll('.carousel-image');
+        const prevBtn = carousel.querySelector('.prev-btn');
+        const nextBtn = carousel.querySelector('.next-btn');
+        const dots = carousel.parentElement.querySelectorAll('.dot');
+        
+        let currentIndex = 0;
+        
+        // Function to show image at specific index
+        function showImage(index) {
+            images.forEach((img, i) => {
+                img.classList.remove('active');
+            });
+            dots.forEach((dot, i) => {
+                dot.classList.remove('active');
+            });
+            
+            images[index].classList.add('active');
+            dots[index].classList.add('active');
+            currentIndex = index;
+        }
+        
+        // Next button click
+        if (nextBtn) {
+            nextBtn.addEventListener('click', () => {
+                const nextIndex = (currentIndex + 1) % images.length;
+                showImage(nextIndex);
+            });
+        }
+        
+        // Previous button click
+        if (prevBtn) {
+            prevBtn.addEventListener('click', () => {
+                const prevIndex = (currentIndex - 1 + images.length) % images.length;
+                showImage(prevIndex);
+            });
+        }
+        
+        // Dots click
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                showImage(index);
+            });
+        });
+        
+        // Auto-advance carousel every 5 seconds
+        setInterval(() => {
+            const nextIndex = (currentIndex + 1) % images.length;
+            showImage(nextIndex);
+        }, 5000);
+    });
+}
+
+// Initialize carousels when DOM is loaded
+document.addEventListener('DOMContentLoaded', initCarousels);
+
 // Form submission handling
 const contactForm = document.querySelector('.contact-form');
 if (contactForm) {

@@ -297,15 +297,87 @@ body {
     position: relative;
 }
 
-.project-image img {
+/* Image Carousel Styles */
+.image-carousel {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.carousel-image {
+    position: absolute;
+    top: 0;
+    left: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.5s ease;
+    opacity: 0;
+    transition: opacity 0.5s ease;
 }
 
-.project-card:hover .project-image img {
-    transform: scale(1.1);
+.carousel-image.active {
+    opacity: 1;
+}
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.8);
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: #333;
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+.carousel-btn:hover {
+    background: rgba(255, 255, 255, 1);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.prev-btn {
+    left: 10px;
+}
+
+.next-btn {
+    right: 10px;
+}
+
+.carousel-dots {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 10;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.dot.active {
+    background: rgba(255, 255, 255, 1);
+    transform: scale(1.2);
+}
+
+.dot:hover {
+    background: rgba(255, 255, 255, 0.8);
 }
 
 .project-content {
@@ -391,6 +463,109 @@ body {
 .contact {
     padding: 5rem 2rem;
     background: #f8f9fa;
+}
+
+.contact h2 {
+    text-align: center;
+    margin-bottom: 3rem;
+    font-size: 2.5rem;
+    color: #333;
+}
+
+.contact-info {
+    max-width: 600px;
+    margin: 0 auto 3rem auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.contact-item:hover {
+    transform: translateY(-3px);
+}
+
+.contact-item i {
+    font-size: 1.5rem;
+    color: #764ba2;
+    width: 30px;
+    text-align: center;
+}
+
+.contact-item span {
+    font-size: 1.1rem;
+    color: #333;
+}
+
+.zalo-contact {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.zalo-contact:hover {
+    background: #f0f8ff;
+    transform: translateY(-3px);
+}
+
+/* Floating Zalo Icon */
+.floating-zalo {
+    position: fixed;
+    right: 30px;
+    bottom: 30px;
+    z-index: 1000;
+    animation: float 3s ease-in-out infinite;
+}
+
+.floating-zalo a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    background: #0068ff;
+    border-radius: 50%;
+    color: white;
+    text-decoration: none;
+    font-size: 2rem;
+    box-shadow: 0 4px 15px rgba(0, 104, 255, 0.3);
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.floating-zalo a:hover {
+    background: #0056d6;
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(0, 104, 255, 0.4);
+}
+
+.zalo-icon {
+    width: 35px;
+    height: 35px;
+    object-fit: contain;
+    transition: all 0.3s ease;
+}
+
+.floating-zalo a:hover .zalo-icon {
+    transform: scale(1.1);
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
 }
 
 .contact-form {
@@ -482,6 +657,33 @@ footer {
     .nav-links {
         display: none;
     }
+    
+    .carousel-btn {
+        width: 35px;
+        height: 35px;
+        font-size: 1rem;
+    }
+    
+    .dot {
+        width: 6px;
+        height: 6px;
+    }
+    
+    .floating-zalo {
+        right: 20px;
+        bottom: 20px;
+    }
+    
+    .floating-zalo a {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+    }
+    
+    .zalo-icon {
+        width: 30px;
+        height: 30px;
+    }
 }
 
 @media (max-width: 480px) {
@@ -496,6 +698,33 @@ footer {
     
     .skill-item span {
         font-size: 0.8rem;
+    }
+    
+    .carousel-btn {
+        width: 30px;
+        height: 30px;
+        font-size: 0.9rem;
+    }
+    
+    .dot {
+        width: 5px;
+        height: 5px;
+    }
+    
+    .floating-zalo {
+        right: 15px;
+        bottom: 15px;
+    }
+    
+    .floating-zalo a {
+        width: 45px;
+        height: 45px;
+        font-size: 1.3rem;
+    }
+    
+    .zalo-icon {
+        width: 25px;
+        height: 25px;
     }
 }
 
@@ -525,5 +754,21 @@ footer {
     
     .project-content {
         padding: 1.5rem;
+    }
+    
+    .contact-info {
+        margin-bottom: 2rem;
+    }
+    
+    .contact-item {
+        padding: 1rem;
+    }
+    
+    .contact-item i {
+        font-size: 1.2rem;
+    }
+    
+    .contact-item span {
+        font-size: 1rem;
     }
 } 
