@@ -3,259 +3,651 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Portfolio</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Thịnh Trần | Portfolio Journey</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css?v=4.0">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-
+    
     <link rel="icon" type="image/png" href="img/logo.png">
 </head>
 <body>
+    <!-- Custom Cursor -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <!-- Navigation Bar -->
     <nav class="navbar">
-        <div class="logo">Portfolio</div>
+        <div class="logo">ThinhTran.dev</div>
         <ul class="nav-links">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#contact">Contact</a></li>
+            <li><a href="#home" class="nav-item active">Genesis</a></li>
+            <li><a href="#comp-skills" class="nav-item">Skills</a></li>
+            <li><a href="#comp-deploy" class="nav-item">Deployments</a></li>
+            <li><a href="#comp-contact" class="nav-item">Contact</a></li>
         </ul>
     </nav>
 
-    <section id="home" class="hero">
-        <div class="hero-content" data-aos="fade-up">
-            <h1>Welcome to My Portfolio</h1>
-            <p>I'm a Creative Developer</p>
-            <a href="#contact" class="cta-button">Get in Touch</a>
-        </div>
-    </section>
+    <!-- Hero Section (Genesis & Architectural Vision) -->
+    <section id="home" class="hero-section">
+        <!-- Ambient Mesh Background Glows -->
+        <div class="hero-aurora-glow aura-1"></div>
+        <div class="hero-aurora-glow aura-2"></div>
+        <div class="hero-aurora-glow aura-3"></div>
+        <div class="hero-grid-pattern"></div>
 
-    <section id="about" class="about">
-        <div class="container" data-aos="fade-right">
-            <h2>About Me</h2>
-            <div class="about-content">
-                <div class="about-image" data-aos="zoom-in">
-                    <img src="img/Personal.png" alt="Profile Image" class="profile-img">
+        <div class="hero-container">
+            <!-- Left: Impactful Typography & Terminal Action Deck -->
+            <div class="hero-content">
+                <div class="hero-status-pill">
+                    <span class="pulse-beacon"></span>
+                    <span class="status-text">Available for Software Engineer / Backend Roles</span>
+                    <span class="status-chip">2026 Batch</span>
                 </div>
-                <div class="about-text">
-                    <h3>Xin chào! Tôi là Trần Thái Thịnh</h3>
-                    <p class="about-description">Tôi là một lập trình viên đam mê với ít hơn 1 năm kinh nghiệm trong lĩnh vực phát triển web. Tôi là một người sẽ
-                        luôn hết mình vì công việc và Tôi đang tìm kiếm những thách thức mới và cơ hội để bản thân tôi có thể học hỏi, phát triển bản thân mình hơn nữa trong tương lai.</p>
+
+                <div class="hero-title-group">
+                    <h1 class="hero-headline">
+                        <span class="name-highlight">Trần Thái Thịnh</span>
+                        <span class="hero-title-accent">Software Architect & Backend Engineer</span>
+                    </h1>
+                </div>
+
+                <p class="hero-lead">
+                    Định hình và phát triển các hệ thống <strong>Backend phân tán chịu tải lớn</strong>, kiến trúc <strong>Microservices / DDD</strong> độc lập và tự động hóa hạ tầng container hóa <strong>Docker CI/CD</strong>.
+                </p>
+
+                <!-- Quick Terminal Command Box -->
+                <div class="hero-terminal-deck">
+                    <div class="terminal-deck-top">
+                        <div class="terminal-dots">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                        </div>
+                        <span class="terminal-title">genesis_profile.sh</span>
+                        <span class="terminal-badge"><i class="fas fa-code-branch"></i> main</span>
+                    </div>
+                    <div class="terminal-deck-body">
+                        <div class="terminal-line">
+                            <span class="t-prompt">$</span>
+                            <span class="t-cmd">stack --core</span>
+                            <span class="t-out">[.NET 8, Clean Architecture, DDD, Docker Compose, RabbitMQ]</span>
+                        </div>
+                        <div class="terminal-line">
+                            <span class="t-prompt">$</span>
+                            <span class="t-cmd">status --uni</span>
+                            <span class="t-out">Software Engineering @ FPT University (HCM Campus)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action CTAs & Quick Connect Strip -->
+                <div class="hero-actions-row">
+                    <a href="#comp-skills" class="hero-btn-primary">
+                        <span>Khám Phá Hành Trình</span>
+                        <i class="fas fa-paper-plane"></i>
+                    </a>
+                    <a href="#comp-contact" class="hero-btn-secondary">
+                        <i class="fas fa-terminal"></i>
+                        <span>Kết Nối Ngay</span>
+                    </a>
+                    <div class="hero-social-deck">
+                        <a href="https://github.com/ThinhTran2412" target="_blank" rel="noopener noreferrer" class="social-pill" title="GitHub Profile">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="#comp-contact" class="social-pill" title="Email Connect">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Unconventional 3D Holographic Kinetic Profile Universe -->
+            <div class="hero-visual">
+                <div class="hero-kinetic-card" id="hero-kinetic-card">
+                    <!-- Glass Glow Background -->
+                    <div class="card-glass-glow"></div>
                     
-                    <div class="personal-info">
-                        <div class="info-item">
-                            <i class="fas fa-graduation-cap"></i>
-                            <span>Học vấn: FPT University / Software Engineering</span>
+                    <div class="card-inner-frame">
+                        <div class="portrait-avatar-wrapper">
+                            <img src="img/Personal.png" alt="Trần Thái Thịnh" class="portrait-avatar-img">
+                            <div class="portrait-live-badge">
+                                <i class="fas fa-check-circle"></i> Verified SE
+                            </div>
                         </div>
-                        <div class="info-item">
-                            <i class="fas fa-briefcase"></i>
-                            <span>Sinh viên năm 3 tại FPT University</span>
-                        </div>
-                        <div class="info-item">
-                            <i class="fas fa-map-marker-alt"></i>
-                            <span>Địa điểm: Hồ Chí Minh, Việt Nam</span>
+
+                        <div class="card-caption">
+                            <h3 class="caption-name">Trần Thái Thịnh</h3>
+                            <p class="caption-sub"><i class="fas fa-university"></i> FPT University • Software Engineering</p>
+                            
+                            <div class="caption-metric-bar">
+                                <div class="metric-item">
+                                    <span class="metric-num">10+</span>
+                                    <span class="metric-lbl">Repositories</span>
+                                </div>
+                                <div class="metric-divider"></div>
+                                <div class="metric-item">
+                                    <span class="metric-num">4+</span>
+                                    <span class="metric-lbl">Core Systems</span>
+                                </div>
+                                <div class="metric-divider"></div>
+                                <div class="metric-item">
+                                    <span class="metric-num">100%</span>
+                                    <span class="metric-lbl">Clean Arch</span>
+                                </div>
+                            </div>
                         </div>
                     </div>
+
+                    <!-- Orbiting Floating Micro-Badges with 3D Parallax & Continuous Bobbing -->
+                    <div class="floating-orbit-tag tag-top-right">
+                        <div class="tag-icon"><i class="fas fa-microchip"></i></div>
+                        <div class="tag-info">
+                            <span class="tag-h">Microservices</span>
+                            <span class="tag-s">Decoupled & DDD</span>
+                        </div>
+                    </div>
+
+                    <div class="floating-orbit-tag tag-bottom-left">
+                        <div class="tag-icon"><i class="fas fa-cubes"></i></div>
+                        <div class="tag-info">
+                            <span class="tag-h">Docker Sandbox</span>
+                            <span class="tag-s">Pre-warmed Containers</span>
+                        </div>
+                    </div>
+
+                    <div class="floating-orbit-tag tag-bottom-right">
+                        <div class="tag-icon"><i class="fas fa-bolt"></i></div>
+                        <div class="tag-info">
+                            <span class="tag-h">Real-time IO</span>
+                            <span class="tag-s">SignalR & RabbitMQ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator Mouse Cue -->
+        <div class="hero-scroll-indicator">
+            <a href="#comp-skills" class="scroll-mouse-cue">
+                <div class="mouse-shell">
+                    <div class="mouse-wheel"></div>
+                </div>
+                <span class="scroll-hint-text">Cuộn xuống để bay vào hành trình</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Main Journey Section -->
+    <section class="journey-section">
+        <div class="container journey-grid">
+            
+            <!-- Left Column: SVG Flight Track -->
+            <div class="flight-track-wrapper">
+                <svg id="flight-svg">
+                    <!-- Background landscape decorations -->
+                    <g id="landscape-group"></g>
                     
-                    <div class="about-buttons">
-                        <a href="#" class="download-cv">Tải CV của tôi</a>
-                        <a href="#contact" class="hire-me">Liên hệ với tôi</a>
-                    </div>
-                </div>
+                    <!-- Serpent wave flight paths (background & foreground overlay) -->
+                    <path id="flight-path-bg" fill="none" />
+                    <path id="flight-path-fg" fill="none" />
+                    
+                    <!-- Checkpoint dots -->
+                    <circle class="checkpoint-dot" id="dot-skills" r="6" />
+                    <circle class="checkpoint-dot" id="dot-deploy" r="6" />
+                    <circle class="checkpoint-dot" id="dot-contact" r="6" />
+                    
+                    <!-- Moving Paper Airplane -->
+                    <g id="paper-plane">
+                        <!-- Custom Airplane Icon enlarged and rotated 270 deg to face forward -->
+                        <image href="img/icons8-airplane-100.png" x="-30" y="-30" width="60" height="60" transform="rotate(270)" />
+                    </g>
+                </svg>
             </div>
-            <div class="skills">
-                <h3>Kỹ năng của tôi</h3>
-                <div class="skills-grid">
-                    <div class="skill-item" data-aos="zoom-in" data-aos-delay="100">
-                        <i class="fas fa-code"></i>
-                        <span>C/C++</span>
-                    </div>
-                    <div class="skill-item" data-aos="zoom-in" data-aos-delay="150">
-                        <i class="fas fa-code"></i>
-                        <span>C#</span>
-                    </div>
-                    <div class="skill-item" data-aos="zoom-in" data-aos-delay="200">
-                        <i class="fab fa-java"></i>
-                        <span>Java</span>
-                    </div>
-                    <div class="skill-item" data-aos="zoom-in" data-aos-delay="250">
-                        <i class="fab fa-html5"></i>
-                        <span>HTML5</span>
-                    </div>
-                    <div class="skill-item" data-aos="zoom-in" data-aos-delay="300">
-                        <i class="fab fa-css3-alt"></i>
-                        <span>CSS3</span>
-                    </div>
-                    <div class="skill-item" data-aos="zoom-in" data-aos-delay="350">
-                        <i class="fab fa-js"></i>
-                        <span>JavaScript</span>
-                    </div>
-                    <div class="skill-item" data-aos="zoom-in" data-aos-delay="400">
-                        <i class="fas fa-database"></i>
-                        <span>SQL</span>
-                    </div>
-                    <div class="skill-item" data-aos="zoom-in" data-aos-delay="450">
-                        <i class="fab fa-react"></i>
-                        <span>React</span>
-                    </div>
-                    <div class="skill-item" data-aos="zoom-in" data-aos-delay="500">
-                        <i class="fas fa-bolt"></i>
-                        <span>Vite</span>
-                    </div>
-                    <div class="skill-item" data-aos="zoom-in" data-aos-delay="550">
-                        <i class="fab fa-css3"></i>
-                        <span>Tailwind</span>
-                    </div>
-                    <div class="skill-item" data-aos="zoom-in" data-aos-delay="600">
-                        <i class="fas fa-file-code"></i>
-                        <span>Swagger</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <section id="projects" class="projects">
-        <div class="container">
-            <h2 data-aos="fade-up">My Projects</h2>
-            <div class="project-grid">
-                <div class="project-card" data-aos="flip-left">
-                    <div class="project-image">
-                        <div class="image-carousel">
-                            <img src="img/MAEpic.png" alt="Project 1" class="carousel-image active">
-                            <img src="img/MAEpic.png" alt="Project 1" class="carousel-image">
-                            <img src="img/MAEpic.png" alt="Project 1" class="carousel-image">
-                            <button class="carousel-btn prev-btn"><i class="fas fa-chevron-left"></i></button>
-                            <button class="carousel-btn next-btn"><i class="fas fa-chevron-right"></i></button>
-                        </div>
-                        <div class="carousel-dots">
-                            <span class="dot active" data-index="0"></span>
-                            <span class="dot" data-index="1"></span>
-                            <span class="dot" data-index="2"></span>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3>Math Function Calculator</h3>
-                        <div class="project-tags">
-                            <span class="tag">C</span>
-                            <span class="tag">C++</span>
-                            <span class="tag">Algorithm</span>
-                        </div>
-                        <p>Phát triển ứng dụng desktop tính toán các hàm số phức tạp. Hỗ trợ tính toán hàm lượng giác, hàm đa thức bậc n, logarit và các phép tính ma trận. Tối ưu thuật toán để xử lý nhanh với số lớn.</p>
-                        <div class="project-links">
-                            <a href="https://github.com/ThinhTran2412/MAE" class="project-link"><i class="fab fa-github"></i> Source Code</a>
-                        </div>
-                    </div>
-                </div>
+            <!-- Right Column: Content Components Wrapper -->
+            <div class="components-wrapper">
+                
+                <!-- Component 1: Skills (Pastel Blue Dual-Layer) -->
+                <div class="journey-component card-pastel-blue" id="comp-skills">
+                    <!-- Layer 1: Ambient Halo Glow Layer -->
+                    <div class="component-glow-layer"></div>
 
-                <div class="project-card" data-aos="flip-left" data-aos-delay="100">
-                    <div class="project-image">
-                        <div class="image-carousel">
-                            <img src="img/TopOfGame.png" alt="Project 2" class="carousel-image active">
-                            <img src="img/TopOfGame.png" alt="Project 2" class="carousel-image">
-                            <img src="img/TopOfGame.png" alt="Project 2" class="carousel-image">
-                            <button class="carousel-btn prev-btn"><i class="fas fa-chevron-left"></i></button>
-                            <button class="carousel-btn next-btn"><i class="fas fa-chevron-right"></i></button>
+                    <!-- Layer 2: Ultra-Crisp Solid-Glass Core Canvas -->
+                    <div class="component-inner-canvas">
+                        <div class="comp-header-deck">
+                            <div class="comp-terminal-dots">
+                                <span class="dot red"></span>
+                                <span class="dot yellow"></span>
+                                <span class="dot green"></span>
+                            </div>
+                            <span class="comp-tag">01 // ARCHITECTURE & SKILLS MATRIX</span>
+                            <span class="comp-status-badge"><i class="fas fa-microchip"></i> System Core</span>
                         </div>
-                        <div class="carousel-dots">
-                            <span class="dot active" data-index="0"></span>
-                            <span class="dot" data-index="1"></span>
-                            <span class="dot" data-index="2"></span>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3>TopGame Review Platform</h3>
-                        <div class="project-tags">
-                            <span class="tag">HTML5</span>
-                            <span class="tag">CSS3</span>
-                            <span class="tag">JavaScript</span>
-                            <span class="tag">Responsive</span>
-                        </div>
-                        <p>Website đánh giá và review game với giao diện hiện đại. Tối ưu hóa trải nghiệm người dùng với thiết kế responsive và hiệu ứng mượt mà.</p>
-                        <div class="project-links">
-                            <a href="https://github.com/ThinhTran2412/TopGame" class="project-link"><i class="fab fa-github"></i> Source Code</a>
-                            <a href="https://thinhtran2412.github.io/TopGame/" class="project-link"><i class="fas fa-external-link-alt"></i> Visit Site </a>
+
+                        <h2 class="comp-heading">Hệ Thống Kỹ Năng & Năng Lực</h2>
+                        <p class="comp-desc">Chọn danh mục để xem chi tiết các công nghệ tôi đã thiết kế kiến trúc và lập trình thực tế:</p>
+                        
+                        <div class="skills-accordion">
+                            
+                            <!-- Accordion Item 1: Languages -->
+                            <div class="accordion-item active">
+                                <div class="accordion-header">
+                                    <span class="header-title"><i class="fas fa-code icon-primary"></i> Programming Languages</span>
+                                    <span class="header-badge">6 Skills</span>
+                                    <i class="fas fa-chevron-down chevron-icon"></i>
+                                </div>
+                                <div class="accordion-content">
+                                    <div class="accordion-inner">
+                                        <div class="skills-badge-list">
+                                            <span class="skill-badge"><i class="fas fa-code"></i> C# / .NET 8</span>
+                                            <span class="skill-badge"><i class="fab fa-java"></i> Java Core</span>
+                                            <span class="skill-badge"><i class="fab fa-python"></i> Python 3</span>
+                                            <span class="skill-badge"><i class="fas fa-terminal"></i> C / C++</span>
+                                            <span class="skill-badge"><i class="fas fa-database"></i> SQL Server / Postgres</span>
+                                            <span class="skill-badge"><i class="fab fa-js"></i> JavaScript / TS</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Accordion Item 2: Backend Architecture -->
+                            <div class="accordion-item">
+                                <div class="accordion-header">
+                                    <span class="header-title"><i class="fas fa-server icon-accent"></i> Backend Architecture & Distributed Systems</span>
+                                    <span class="header-badge">6 Skills</span>
+                                    <i class="fas fa-chevron-down chevron-icon"></i>
+                                </div>
+                                <div class="accordion-content">
+                                    <div class="accordion-inner">
+                                        <div class="skills-badge-list">
+                                            <span class="skill-badge">ASP.NET Core WebAPI</span>
+                                            <span class="skill-badge">GraphQL (HotChocolate)</span>
+                                            <span class="skill-badge">EF Core & Dapper ORM</span>
+                                            <span class="skill-badge">MediatR (CQRS Pattern)</span>
+                                            <span class="skill-badge">Java Servlet & JSP (PRJ301)</span>
+                                            <span class="skill-badge">JWT & Google OAuth 2.0</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Accordion Item 3: AI & Integrations -->
+                            <div class="accordion-item">
+                                <div class="accordion-header">
+                                    <span class="header-title"><i class="fas fa-brain icon-success"></i> AI Agent & Knowledge Engineering</span>
+                                    <span class="header-badge">4 Skills</span>
+                                    <i class="fas fa-chevron-down chevron-icon"></i>
+                                </div>
+                                <div class="accordion-content">
+                                    <div class="accordion-inner">
+                                        <div class="skills-badge-list">
+                                            <span class="skill-badge">LangChain Python</span>
+                                            <span class="skill-badge">RAG (Retrieval-Augmented)</span>
+                                            <span class="skill-badge">Vector DBs (ChromaDB)</span>
+                                            <span class="skill-badge">OpenAI API Integration</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Accordion Item 4: DevOps & Frontend -->
+                            <div class="accordion-item">
+                                <div class="accordion-header">
+                                    <span class="header-title"><i class="fas fa-cubes icon-pink"></i> DevOps, Containers & Frontend</span>
+                                    <span class="header-badge">5 Skills</span>
+                                    <i class="fas fa-chevron-down chevron-icon"></i>
+                                </div>
+                                <div class="accordion-content">
+                                    <div class="accordion-inner">
+                                        <div class="skills-badge-list">
+                                            <span class="skill-badge"><i class="fab fa-docker"></i> Docker Containers Pool</span>
+                                            <span class="skill-badge"><i class="fas fa-bolt"></i> Redis Caching & Queues</span>
+                                            <span class="skill-badge"><i class="fab fa-github"></i> GitHub Actions CI/CD</span>
+                                            <span class="skill-badge"><i class="fab fa-react"></i> React & Redux Toolkit</span>
+                                            <span class="skill-badge">TailwindCSS & Vite</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
                         </div>
                     </div>
                 </div>
 
-                <div class="project-card" data-aos="flip-left" data-aos-delay="200">
-                    <div class="project-image">
-                        <div class="image-carousel">
-                            <img src="img/Topplace.png" alt="Project 3" class="carousel-image active">
-                            <img src="img/Topplace.png" alt="Project 3" class="carousel-image">
-                            <img src="img/Topplace.png" alt="Project 3" class="carousel-image">
-                            <button class="carousel-btn prev-btn"><i class="fas fa-chevron-left"></i></button>
-                            <button class="carousel-btn next-btn"><i class="fas fa-chevron-right"></i></button>
+
+                <!-- Component 2: Deployments & Projects (Pastel Green Dual-Layer) -->
+                <div class="journey-component card-pastel-green" id="comp-deploy">
+                    <!-- Layer 1: Ambient Halo Glow Layer -->
+                    <div class="component-glow-layer"></div>
+
+                    <!-- Layer 2: Ultra-Crisp Solid-Glass Core Canvas -->
+                    <div class="component-inner-canvas">
+                        <div class="comp-header-deck">
+                            <div class="comp-terminal-dots">
+                                <span class="dot red"></span>
+                                <span class="dot yellow"></span>
+                                <span class="dot green"></span>
+                            </div>
+                            <span class="comp-tag">02 // PRODUCTION DEPLOYMENTS & REPOSITORIES</span>
+                            <span class="comp-status-badge"><i class="fas fa-server"></i> 10 Repos Loaded</span>
                         </div>
-                        <div class="carousel-dots">
-                            <span class="dot active" data-index="0"></span>
-                            <span class="dot" data-index="1"></span>
-                            <span class="dot" data-index="2"></span>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3>Vietnam Travel Guide</h3>
-                        <div class="project-tags">
-                            <span class="tag">HTML5</span>
-                            <span class="tag">CSS3</span>
-                            <span class="tag">JavaScript</span>
-                        </div>
-                        <p>Website giới thiệu về các địa điểm du lịch nổi tiếng tại Việt Nam, bao gồm thông tin về văn hóa, ẩm thực và các điểm tham quan. Thiết kế responsive thân thiện với người dùng.</p>
-                        <div class="project-links">
-                            <a href="https://github.com/ThinhTran2412/TopPlace" class="project-link"><i class="fab fa-github"></i> Source Code</a>
-                            <a href="https://thinhtran2412.github.io/TopPlace/" class="project-link"><i class="fas fa-external-link-alt"></i> Visit Site</a>
+
+                        <h2 class="comp-heading">Dự Án Thực Tế & Kiến Trúc Hệ Thống</h2>
+                        <p class="comp-desc">Dưới đây là chi tiết các dự án cốt lõi tôi đã phát triển kèm mục tổng hợp các dự án bổ trợ khác:</p>
+                        
+                        <div class="projects-detailed-list">
+                            
+                            <!-- Project 1: PE Evaluation Tool (Exam Engine) -->
+                            <div class="project-detail-card">
+                                <div class="proj-card-header">
+                                    <div class="proj-title-area">
+                                        <h4>PE Evaluation & Exam Grading Tool</h4>
+                                        <span class="proj-badge role-badge">DevOps & Backend Architect</span>
+                                    </div>
+                                    <div class="proj-tech-badges">
+                                        <span class="tech-tag">.NET 8 Core</span>
+                                        <span class="tech-tag">Clean Architecture</span>
+                                        <span class="tech-tag">DDD</span>
+                                        <span class="tech-tag">Docker Compose</span>
+                                        <span class="tech-tag">RabbitMQ</span>
+                                    </div>
+                                    <p class="proj-summary">Hệ thống chấm điểm bài thi thực hành offline tự động và phân tích đạo văn bằng mã container cô lập.</p>
+                                </div>
+                                
+                                <div class="proj-card-body">
+                                    <div class="body-column">
+                                        <h5 class="section-title"><i class="fas fa-sitemap"></i> Kiến trúc Hệ thống (Architecture)</h5>
+                                        <ul>
+                                            <li><strong>Microservices decoupled:</strong> Phân rã thành các service độc lập: <em>Grading Engine</em> (chấp bút REST API nội bộ), <em>Exam Account</em>, <em>Plagiarism</em> và <em>Admin Portal</em> (GraphQL API).</li>
+                                            <li><strong>Domain-Driven Design (DDD):</strong> Đóng gói domain rules chấm điểm độc lập hoàn toàn khỏi Infrastructure để rubric dễ dàng thay đổi mà không cần rebuild image.</li>
+                                            <li><strong>RabbitMQ Event Buffer:</strong> Giao tiếp bất đồng bộ qua hàng đợi RabbitMQ làm bộ đệm điều phối luồng nộp bài thi cùng lúc.</li>
+                                            <li><strong>Real-time push:</strong> Tích hợp <strong>SignalR</strong> (WebSockets) truyền trạng thái tiến trình chấm thi và điểm số về client trực tiếp.</li>
+                                        </ul>
+                                    </div>
+                                    <div class="body-column">
+                                        <h5 class="section-title"><i class="fas fa-server"></i> Triển khai & Hạ tầng (DevOps & Infra)</h5>
+                                        <ul>
+                                            <li><strong>Sandboxed Container Pool:</strong> Thiết lập cụm Container Pool (Docker) được pre-warm (khởi động sẵn) để chạy cô lập bài chấm thi của từng sinh viên, giảm cold-start latency.</li>
+                                            <li><strong>State Isolation:</strong> Sử dụng Read-only containers kết hợp volume mount động theo job để loại bỏ hoàn toàn rủi ro leak trạng thái giữa các lượt chấm bài thi.</li>
+                                            <li><strong>NuGet Offline Cache:</strong> Chia sẻ Named Volume dùng chung được mount dưới dạng Read-only vào container lúc biên dịch thi để loại bỏ sự phụ thuộc vào mạng internet.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="proj-card-footer">
+                                    <span class="repo-link-btn"><i class="fas fa-folder-open"></i> Local Path: <code>F:\PRN_Folder\PRN232\Team_Project</code></span>
+                                </div>
+                            </div>
+
+                            <!-- Project 2: OJT Laboratory Management System -->
+                            <div class="project-detail-card">
+                                <div class="proj-card-header">
+                                    <div class="proj-title-area">
+                                        <h4>OJT Laboratory & Warehouse System</h4>
+                                        <span class="proj-badge role-badge">DevOps Engineer</span>
+                                    </div>
+                                    <div class="proj-tech-badges">
+                                        <span class="tech-tag">Microservices</span>
+                                        <span class="tech-tag">Nginx Gateway</span>
+                                        <span class="tech-tag">PostgreSQL</span>
+                                        <span class="tech-tag">Docker Container</span>
+                                    </div>
+                                    <p class="proj-summary">Hệ thống quản lý phòng thí nghiệm và vật tư thiết bị kho bãi phân tán sử dụng kiến trúc đa dịch vụ.</p>
+                                </div>
+                                
+                                <div class="proj-card-body">
+                                    <div class="body-column">
+                                        <h5 class="section-title"><i class="fas fa-sitemap"></i> Kiến trúc Hệ thống (Architecture)</h5>
+                                        <ul>
+                                            <li><strong>Mô hình Microservices phân rã:</strong> Hệ thống bao gồm 5 core services chạy biệt lập: <em>IAM_Service</em> (Định danh), <em>Laboratory_Service</em>, <em>WareHouse_Service</em>, <em>Monitoring_Service</em> và <em>Simulator_Service</em>.</li>
+                                            <li><strong>Nginx Reverse Proxy Gateway:</strong> Sử dụng Nginx làm API Gateway định tuyến tập trung, cấu hình port-mapping và cân bằng tải các request từ Client xuống các microservices tương ứng.</li>
+                                        </ul>
+                                    </div>
+                                    <div class="body-column">
+                                        <h5 class="section-title"><i class="fas fa-server"></i> Triển khai & Hạ tầng (DevOps & Infra)</h5>
+                                        <ul>
+                                            <li><strong>Đóng gói Docker Compose:</strong> Quản lý đa container và thiết lập cross-container networking thông qua file `.env`, `docker-compose.yml` và `docker-compose.override.yml`.</li>
+                                            <li><strong>PgAdmin & PostgreSQL cluster:</strong> Cấu hình database PostgreSQL biệt lập cho từng service, đồng bộ schema thông qua các script migration (`create_migrations_dev.bat`, `update_databases_prod.bat`).</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="proj-card-footer">
+                                    <span class="repo-link-btn"><i class="fas fa-folder-open"></i> Local Path: <code>G:\OJT\Deploy</code></span>
+                                </div>
+                            </div>
+
+                            <!-- Project 3: ShootMatch Booking Platform -->
+                            <div class="project-detail-card">
+                                <div class="proj-card-header">
+                                    <div class="proj-title-area">
+                                        <h4>ShootMatch Matchmaking Platform (EXE101)</h4>
+                                        <span class="proj-badge role-badge">DevOps & Backend Lead</span>
+                                    </div>
+                                    <div class="proj-tech-badges">
+                                        <span class="tech-tag">React Native</span>
+                                        <span class="tech-tag">ASP.NET Backend</span>
+                                        <span class="tech-tag">GeoSQL Querying</span>
+                                        <span class="tech-tag">SQL Server</span>
+                                    </div>
+                                    <p class="proj-summary">Ứng dụng di động tìm kiếm đối thủ và đặt lịch sân đấu thể thao dựa trên vị trí địa lý của người dùng.</p>
+                                </div>
+                                
+                                <div class="proj-card-body">
+                                    <div class="body-column">
+                                        <h5 class="section-title"><i class="fas fa-sitemap"></i> Kiến trúc Hệ thống (Architecture)</h5>
+                                        <ul>
+                                            <li><strong>Booking Matching Platform:</strong> Ứng dụng đặt sân và ghép cặp đấu thể thao thời gian thực cho cộng đồng.</li>
+                                            <li><strong>REST API Design:</strong> Thiết kế hệ thống endpoints bảo mật phục vụ xác thực người dùng, thanh toán sân bãi và tìm kiếm đối thủ.</li>
+                                        </ul>
+                                    </div>
+                                    <div class="body-column">
+                                        <h5 class="section-title"><i class="fas fa-server"></i> Triển khai & Hạ tầng (DevOps & Infra)</h5>
+                                        <ul>
+                                            <li><strong>Vận hành GeoSQL:</strong> Viết các query không gian (Geo-spatial query) trên SQL Server để tính toán khoảng cách định vị sân đấu gần nhất cho thiết bị di động.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="proj-card-footer">
+                                    <span class="repo-link-btn"><i class="fas fa-folder-open"></i> Local Path: <code>F:\EXE101\ShootMatch</code></span>
+                                </div>
+                            </div>
+
+                            <!-- Project 4: SWP391 Team Collaboration Platform -->
+                            <div class="project-detail-card">
+                                <div class="proj-card-header">
+                                    <div class="proj-title-area">
+                                        <h4>SWP391 Team Collaboration Platform</h4>
+                                        <span class="proj-badge role-badge">Frontend Lead</span>
+                                    </div>
+                                    <div class="proj-tech-badges">
+                                        <span class="tech-tag">React JS</span>
+                                        <span class="tech-tag">Redux Toolkit</span>
+                                        <span class="tech-tag">TailwindCSS</span>
+                                        <span class="tech-tag">RESTful API</span>
+                                    </div>
+                                    <p class="proj-summary">Nền tảng cộng tác nhóm, quản lý công việc và đồng bộ hóa tiến độ đồ án dành cho sinh viên đại học.</p>
+                                </div>
+                                
+                                <div class="proj-card-body">
+                                    <div class="body-column">
+                                        <h5 class="section-title"><i class="fas fa-sitemap"></i> Kiến trúc Hệ thống (Architecture)</h5>
+                                        <ul>
+                                            <li><strong>Team Collaboration Platform:</strong> Website hỗ trợ học tập và quản lý nhóm dự án cho sinh viên FPT University.</li>
+                                            <li><strong>State Management:</strong> Sử dụng Redux Toolkit để quản lý trạng thái luồng dữ liệu (tasks, notifications, chat logs) xuyên suốt ứng dụng.</li>
+                                        </ul>
+                                    </div>
+                                    <div class="body-column">
+                                        <h5 class="section-title"><i class="fas fa-server"></i> Triển khai & Hạ tầng (DevOps & Infra)</h5>
+                                        <ul>
+                                            <li><strong>Responsive & Optimization:</strong> Áp dụng Tailwind CSS và Flexbox/Grid thiết kế giao diện tương thích tốt trên di động, tối ưu bundle size khi deploy.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="proj-card-footer">
+                                    <span class="repo-link-btn"><i class="fas fa-folder-open"></i> Local Path: <code>F:\SWP</code></span>
+                                </div>
+                            </div>
+
+                            <!-- Project 5: Other Projects (Collapsible Wrapper) -->
+                            <div class="project-detail-card other-projects-card">
+                                <div class="proj-card-header">
+                                    <div class="proj-title-area">
+                                        <h4>Các Dự Án Bổ Trợ Khác</h4>
+                                        <span class="proj-badge role-badge">Tổng hợp 6 dự án khác</span>
+                                    </div>
+                                    <div class="proj-tech-badges">
+                                        <span class="tech-tag">FranLink</span>
+                                        <span class="tech-tag">SmartService</span>
+                                        <span class="tech-tag">Assignments</span>
+                                        <span class="tech-tag">VNR Game</span>
+                                        <span class="tech-tag">Arduino IoT</span>
+                                        <span class="tech-tag">Obsidian</span>
+                                    </div>
+                                    <p class="proj-summary">Tổng hợp 6 dự án nhỏ, nhúng IoT, quản trị tri thức và ứng dụng học tập học thuật bổ sung.</p>
+                                </div>
+                                
+                                <div class="other-expandable">
+                                    <div class="other-projects-grid">
+                                        
+                                        <!-- Sub-Project 1: FranLink -->
+                                        <div class="mini-project-row">
+                                            <div class="mini-proj-header">
+                                                <h5>FranLink Franchise Platform</h5>
+                                                <span class="mini-tag">.NET Core</span>
+                                                <span class="mini-tag">3-Layer Arch</span>
+                                            </div>
+                                            <p class="mini-summary">Nền tảng quản lý vận hành nhượng quyền thương mại, dòng tiền hoa hồng và đại lý đa cấp.</p>
+                                            <div class="mini-details">
+                                                <div><strong>Kiến trúc:</strong> Thiết kế phân tầng Presentation, BusinessLogic và DataAccess (3-Layer). Quản lý transaction nhượng quyền.</div>
+                                                <div><strong>CSDL:</strong> Microsoft SQL Server, Entity Framework Core truy vấn phân cấp quan hệ đa nhánh.</div>
+                                                <div class="mini-footer-path">Local Path: <code>F:\FranLink</code></div>
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- Sub-Project 2: Smart Service System -->
+                                        <div class="mini-project-row">
+                                            <div class="mini-proj-header">
+                                                <h5>Smart Service System (OG_SWD)</h5>
+                                                <span class="mini-tag">Java / .NET</span>
+                                                <span class="mini-tag">Design Patterns</span>
+                                            </div>
+                                            <p class="mini-summary">Thiết kế dịch vụ thông minh áp dụng OOP Design Patterns (Factory, Repository, DI) để duy trì cấu trúc code linh hoạt.</p>
+                                            <div class="mini-details">
+                                                <div><strong>Chi tiết:</strong> Đóng gói nghiệp vụ tách rời khỏi cơ sở dữ liệu qua các Repository abstractions để phục vụ nâng cấp quy mô.</div>
+                                                <div class="mini-footer-path">Local Path: <code>F:\OG_SWD\System_Smart-Service-master</code></div>
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- Sub-Project 3: OJT Assignments Manager -->
+                                        <div class="mini-project-row">
+                                            <div class="mini-proj-header">
+                                                <h5>OJT Assignments Manager</h5>
+                                                <span class="mini-tag">ASP.NET Core</span>
+                                                <span class="mini-tag">JWT Token</span>
+                                            </div>
+                                            <p class="mini-summary">Cổng quản lý và chấm điểm báo cáo thực tập phân quyền (Student, Mentor, Admin) cho sinh viên FPT.</p>
+                                            <div class="mini-details">
+                                                <div><strong>Bảo mật:</strong> Tích hợp xác thực mã hóa bất đối xứng JWT Token bảo vệ endpoints trao đổi thông tin chấm bài.</div>
+                                                <div class="mini-footer-path">Local Path: <code>F:\OJT_Assigment</code></div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Sub-Project 4: Vietnam History Game (VNR) -->
+                                        <div class="mini-project-row">
+                                            <div class="mini-proj-header">
+                                                <h5>Vietnam History Game Platform</h5>
+                                                <span class="mini-tag">HTML5 / Web Audio</span>
+                                                <span class="mini-tag">Markdown Engine</span>
+                                            </div>
+                                            <p class="mini-summary">Trò chơi đố vui lịch sử SPA client-side biên dịch câu hỏi từ Markdown và trộn hiệu ứng âm thanh thời gian thực.</p>
+                                            <div class="mini-details">
+                                                <div><strong>Chi tiết:</strong> Web Audio API trộn nhạc nền tương tác; Markdown parser chuyển đổi tệp .md thành gói câu hỏi offline.</div>
+                                                <div class="mini-footer-path">Local Path: <code>F:\VNR</code></div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Sub-Project 5: Arduino IoT Controller -->
+                                        <div class="mini-project-row">
+                                            <div class="mini-proj-header">
+                                                <h5>IoT Automation Arduino Controller</h5>
+                                                <span class="mini-tag">C / C++</span>
+                                                <span class="mini-tag">Firmware</span>
+                                            </div>
+                                            <p class="mini-summary">Thiết bị nhúng điều khiển thu thập dữ liệu cảm biến DHT11 và điều phối hiển thị LCD thời gian thực.</p>
+                                            <div class="mini-details">
+                                                <div><strong>Chi tiết:</strong> Viết firmware C++ tối ưu vòng lặp xử lý tín hiệu analog/digital, chống nhiễu cảm biến phần cứng.</div>
+                                                <div class="mini-footer-path">Local Path: <code>G:\Arduino</code></div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Sub-Project 6: Obsidian Brain Vault -->
+                                        <div class="mini-project-row">
+                                            <div class="mini-proj-header">
+                                                <h5>Obsidian Second Brain Vault</h5>
+                                                <span class="mini-tag">Obsidian</span>
+                                                <span class="mini-tag">Git Automation</span>
+                                            </div>
+                                            <p class="mini-summary">Kho lưu trữ tri thức, liên kết ghi chú học tập bằng sơ đồ backlinks và script tự động sao lưu GitHub.</p>
+                                            <div class="mini-details">
+                                                <div><strong>Chi tiết:</strong> Tự động hóa đồng bộ ghi chú Markdown lên private GitHub thông qua batch script định giờ (cron job).</div>
+                                                <div class="mini-footer-path">Local Path: <code>D:\Obsidian</code></div>
+                                            </div>
+                                        </div>
+                                        
+                                    </div>
+                                </div>
+                            </div>
+
                         </div>
                     </div>
                 </div>
 
-                <div class="project-card" data-aos="flip-left" data-aos-delay="300">
-                    <div class="project-image">
-                        <div class="image-carousel">
-                            <img src="img/javalab.png" alt="Project 4" class="carousel-image active">
-                            <img src="img/javalab.png" alt="Project 4" class="carousel-image">
-                            <img src="img/javalab.png" alt="Project 4" class="carousel-image">
-                            <button class="carousel-btn prev-btn"><i class="fas fa-chevron-left"></i></button>
-                            <button class="carousel-btn next-btn"><i class="fas fa-chevron-right"></i></button>
-                        </div>
-                        <div class="carousel-dots">
-                            <span class="dot active" data-index="0"></span>
-                            <span class="dot" data-index="1"></span>
-                            <span class="dot" data-index="2"></span>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3>Student Management System</h3>
-                        <div class="project-tags">
-                            <span class="tag">Java</span>
-                            <span class="tag">OOP</span>
-                            <span class="tag">Console App</span>
-                        </div>
-                        <p>Ứng dụng console quản lý thông tin học sinh được phát triển bằng Java thuần, áp dụng các nguyên lý OOP. Chương trình cho phép thêm, sửa, xóa, tìm kiếm thông tin học sinh và quản lý điểm số. Dữ liệu được lưu trữ và xử lý trực tiếp trong bộ nhớ.</p>
-                        <div class="project-links">
-                            <a href="https://github.com/ThinhTran2412/Lab" class="project-link"><i class="fab fa-github"></i> Source Code</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <section id="contact" class="contact">
-        <div class="container" data-aos="fade-up">
-            <h2>Liên hệ với tôi</h2>
-            <div class="contact-info">
-                <div class="contact-item">
-                    <i class="fas fa-user"></i>
-                    <span><strong>Tên:</strong> Trần Thái Thịnh</span>
+                <!-- Component 3: Connect Endpoint (Pastel Pink Dual-Layer) -->
+                <div class="journey-component card-pastel-pink" id="comp-contact">
+                    <!-- Layer 1: Ambient Halo Glow Layer -->
+                    <div class="component-glow-layer"></div>
+
+                    <!-- Layer 2: Ultra-Crisp Solid-Glass Core Canvas -->
+                    <div class="component-inner-canvas">
+                        <div class="comp-header-deck">
+                            <div class="comp-terminal-dots">
+                                <span class="dot red"></span>
+                                <span class="dot yellow"></span>
+                                <span class="dot green"></span>
+                            </div>
+                            <span class="comp-tag">03 // SECURE CONTACT & MESSAGE QUEUE</span>
+                            <span class="comp-status-badge"><i class="fas fa-shield-alt"></i> SSL Verified</span>
+                        </div>
+
+                        <h2 class="comp-heading">Khởi Tạo Liên Hệ Trực Tiếp</h2>
+                        <p class="comp-desc">Đưa thông điệp của bạn vào hàng đợi (queue) để liên hệ trực tiếp với tôi:</p>
+                        
+                        <div class="contact-pastel-layout">
+                            <form class="pastel-api-form">
+                                <div class="form-grid">
+                                    <input type="text" placeholder="sender_name" required>
+                                    <input type="email" placeholder="sender_email" required>
+                                </div>
+                                <textarea placeholder="message_body (Nhập lời nhắn hoặc cơ hội hợp tác của bạn...)" required></textarea>
+                                <button type="submit" class="submit-api-btn-pastel">
+                                    <span>POST /api/v1/message</span>
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- Live Metrics Box -->
+                        <div class="metrics-pastel-box">
+                            <div class="m-item"><i class="fas fa-heartbeat"></i> Server Status: <span class="active-green">HEALTHY (200 OK)</span></div>
+                            <div class="m-item"><i class="fas fa-tachometer-alt"></i> Latency: <span id="metric-lat">21 ms</span></div>
+                            <div class="m-item"><i class="fas fa-microchip"></i> System Load: <span id="metric-load">12.1%</span></div>
+                        </div>
+                    </div>
                 </div>
-                <div class="contact-item">
-                    <i class="fas fa-phone"></i>
-                    <span><strong>Số điện thoại:</strong> 0348064033</span>
-                </div>
-                <div class="contact-item">
-                    <i class="fas fa-envelope"></i>
-                    <span><strong>Email:</strong> thinhtt2412@gmail.com</span>
-                </div>
+
             </div>
         </div>
     </section>
@@ -267,16 +659,15 @@
         </a>
     </div>
 
+    <!-- Footer -->
     <footer>
-        <div class="social-links">
+        <div class="footer-icons">
             <a href="https://github.com/ThinhTran2412" target="_blank"><i class="fab fa-github"></i></a>
             <a href="#"><i class="fab fa-linkedin"></i></a>
-            <a href="#"><i class="fab fa-twitter"></i></a>
         </div>
-        <p>&copy; 2024 Thinh Portfolio. All rights reserved.</p>
+        <p>&copy; 2026 ThinhTran.dev - System initialized on warm pastel client.</p>
     </footer>
 
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script src="script.js"></script>
+    <script src="script.js?v=4.0"></script>
 </body>
 </html>
