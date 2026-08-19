@@ -26,6 +26,7 @@
             <li><a href="#home" class="nav-item active">Genesis</a></li>
             <li><a href="#comp-skills" class="nav-item">Skills</a></li>
             <li><a href="#comp-deploy" class="nav-item">Deployments</a></li>
+            <li><a href="#comp-career" class="nav-item">Career</a></li>
             <li><a href="#comp-contact" class="nav-item">Contact</a></li>
         </ul>
     </nav>
@@ -197,6 +198,7 @@
                     <!-- Checkpoint dots -->
                     <circle class="checkpoint-dot" id="dot-skills" r="6" />
                     <circle class="checkpoint-dot" id="dot-deploy" r="6" />
+                    <circle class="checkpoint-dot" id="dot-career" r="6" />
                     <circle class="checkpoint-dot" id="dot-contact" r="6" />
                     
                     <!-- Moving Paper Airplane -->
@@ -339,8 +341,124 @@
                         <p class="comp-desc">Dưới đây là chi tiết các dự án cốt lõi tôi đã phát triển kèm mục tổng hợp các dự án bổ trợ khác:</p>
                         
                         <div class="projects-detailed-list">
-                            
-                            <!-- Project 1: PE Evaluation Tool (Exam Engine) -->
+                            <!-- Project 1: Thực tập Doanh nghiệp (OJT): Healthcare Microservices -->
+                            <div class="project-detail-card">
+                                <div class="proj-card-header">
+                                    <div class="proj-title-area">
+                                        <h4>Thực tập Doanh nghiệp (OJT): Healthcare Microservices</h4>
+                                        <span class="proj-badge role-badge">Frontend, Backend & DevOps</span>
+                                    </div>
+                                    <div class="proj-tech-badges">
+                                        <span class="tech-tag">Microservices</span>
+                                        <span class="tech-tag">Nginx Gateway</span>
+                                        <span class="tech-tag">PostgreSQL</span>
+                                        <span class="tech-tag">Docker Container</span>
+                                    </div>
+                                    <p class="proj-summary">Hệ thống Y tế thông minh phân tán áp dụng kiến trúc Microservices chuyên sâu. Phục vụ quản lý toàn diện quy trình phòng xét nghiệm sinh hóa, điều phối kho vật tư y tế và số hóa dữ liệu bệnh nhân với khả năng chịu tải cao.</p>
+                                </div>
+                                
+                                <div class="proj-card-body">
+                                    <div class="body-column">
+                                        <h5 class="section-title"><i class="fas fa-sitemap"></i> Kiến trúc Y tế (Healthcare Architecture)</h5>
+                                        <ul>
+                                            <li><strong>Nghiệp vụ Y tế Phức hợp:</strong> Xây dựng hệ thống quản lý tổng thể cho cơ sở y tế với luồng dữ liệu khép kín. Giải quyết bài toán số hóa quy trình xét nghiệm sinh hóa, quản lý xuất nhập kho vật tư y tế, và giám sát thông số thiết bị theo thời gian thực.</li>
+                                            <li><strong>Mô hình Microservices chuyên biệt:</strong> Hệ thống được phân rã thành 5 core services độc lập để đảm bảo tính sẵn sàng cao (High Availability): <em>IAM_Service</em> (Xác thực & phân quyền Y bác sĩ đa cấp độ), <em>Laboratory_Service</em> (Quản lý hồ sơ xét nghiệm & kết quả sinh hóa), <em>WareHouse_Service</em> (Quản lý vòng đời vật tư y tế), <em>Monitoring_Service</em> (Giám sát cảnh báo) và <em>Simulator_Service</em> (Giả lập tín hiệu thiết bị y tế).</li>
+                                            <li><strong>Nginx API Gateway:</strong> Thiết lập Nginx Reverse Proxy làm cổng giao tiếp duy nhất (Single Point of Entry). Đảm nhiệm định tuyến request thông minh (Routing), cân bằng tải (Load Balancing) cho các node service, và ẩn giấu hoàn toàn kiến trúc mạng nội bộ khỏi mạng public để tăng tính bảo mật.</li>
+                                        </ul>
+                                    </div>
+                                    <div class="body-column">
+                                        <h5 class="section-title"><i class="fas fa-server"></i> Triển khai & Hạ tầng (DevOps & Infra)</h5>
+                                        <ul>
+                                            <li><strong>Triển khai Đa Container (Docker Compose):</strong> Xây dựng môi trường triển khai khép kín với Docker. Quản lý mạng nội bộ (cross-container networking), phân chia volume lưu trữ an toàn, và cấu hình biến môi trường linh hoạt qua bộ file `.env`, `docker-compose.yml` và `.override.yml`.</li>
+                                            <li><strong>Kiến trúc Dữ liệu Phân tán (Database per Service):</strong> Mỗi microservice sở hữu một database PostgreSQL độc lập, ngăn chặn hiệu ứng thắt cổ chai (bottleneck) và giới hạn phạm vi rủi ro khi có sự cố dữ liệu. Tích hợp PgAdmin để quản trị cluster, kèm theo luồng CI/CD tự động hóa việc đồng bộ cấu trúc DB qua các batch scripts tự viết (`create_migrations_dev.bat`, `update_databases_prod.bat`).</li>
+                                            <li><strong>Giám sát Hệ thống & Logging:</strong> Tích hợp các công cụ giám sát (Health checks) để liên tục theo dõi tình trạng của từng microservice y tế. Các luồng log được tập trung và cảnh báo ngay lập tức nếu có node nào bị quá tải hoặc phản hồi chậm, đảm bảo uptime 99.9% cho hệ thống Bệnh viện.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="proj-card-footer">
+                                    <span class="repo-link-btn"><i class="fas fa-folder-open"></i> Local Path: <code>G:\OJT\Deploy</code></span>
+                                </div>
+                            </div>
+
+                            <!-- Project 2: ShootMatch Photographer Platform (EXE101) -->
+                            <div class="project-detail-card">
+                                <div class="proj-card-header">
+                                    <div class="proj-title-area">
+                                        <h4>ShootMatch Photographer Platform (EXE101)</h4>
+                                        <span class="proj-badge role-badge">Mobile, Web, Backend & DevOps</span>
+                                    </div>
+                                    <div class="proj-tech-badges">
+                                        <span class="tech-tag">React Native</span>
+                                        <span class="tech-tag">ASP.NET Core</span>
+                                        <span class="tech-tag">GraphQL</span>
+                                        <span class="tech-tag">SignalR</span>
+                                    </div>
+                                    <p class="proj-summary">Hệ sinh thái ứng dụng di động (PicKic) chuyên biệt kết nối khách hàng và nhiếp ảnh gia tự do. Tích hợp thuật toán không gian (GeoSQL) để tìm kiếm thợ ảnh quanh khu vực, quản lý Portfolio chuyên nghiệp, đặt gói dịch vụ và chat trực tiếp (SignalR).</p>
+                                </div>
+                                
+                                <div class="proj-card-body">
+                                    <div class="body-column">
+                                        <h5 class="section-title"><i class="fas fa-sitemap"></i> Kiến trúc Nghiệp vụ & Hệ thống</h5>
+                                        <ul>
+                                            <li><strong>Hệ sinh thái Nhiếp ảnh trực tuyến (PicKic):</strong> Giải quyết bài toán khó trong việc tìm kiếm thợ ảnh tự do. Hệ thống cung cấp nền tảng kết nối 2 chiều giữa Khách hàng (cần tìm thợ ảnh theo phong cách, địa điểm) và Nhiếp ảnh gia (cần quản lý Portfolio, gói dịch vụ cá nhân hóa và quản trị lịch trình làm việc).</li>
+                                            <li><strong>Kiến trúc Đa luồng API:</strong> Phân tách rõ ràng giữa luồng ghi và đọc dữ liệu. Sử dụng <strong>REST API</strong> cho các tác vụ cập nhật trạng thái đặt lịch (Write), đồng thời tích hợp <strong>GraphQL</strong> cho các truy vấn phức tạp (Read) như lọc Portfolio theo filter nâng cao nhằm tối ưu băng thông di động.</li>
+                                            <li><strong>Giao tiếp Thời gian thực (Real-time):</strong> Triển khai <strong>SignalR</strong> Hub để duy trì kết nối WebSocket liên tục, xây dựng module chat trực tiếp (Direct Messaging) và thông báo (Notification) tức thời giữa khách hàng và thợ chụp mà không có độ trễ.</li>
+                                        </ul>
+                                    </div>
+                                    <div class="body-column">
+                                        <h5 class="section-title"><i class="fas fa-server"></i> Hạ tầng & Thuật toán Cốt lõi</h5>
+                                        <ul>
+                                            <li><strong>Thuật toán Ghép nối Không gian (Geo-spatial):</strong> Tích hợp sức mạnh của <strong>GeoSQL</strong> trên cơ sở dữ liệu để tính toán, lập bản đồ khoảng cách bán kính và gợi ý các nhiếp ảnh gia hoạt động gần vị trí của người dùng nhất (Location-based Matching).</li>
+                                            <li><strong>Bảo mật Xác thực Đa lớp:</strong> Thiết kế kiến trúc bảo mật tiên tiến với luồng Authentication phức tạp (Multi-auth DB migration), phân tách rõ ràng phiên đăng nhập, cấp quyền và luồng làm mới token an toàn trên nền PostgreSQL và Entity Framework Core.</li>
+                                            <li><strong>Tối ưu Hiệu suất & Lưu trữ:</strong> Sử dụng các chiến lược Caching (bộ nhớ đệm) để tăng tốc độ truy xuất Portfolio hình ảnh phân giải cao. Tối ưu hóa các truy vấn Entity Framework bằng phương pháp Eager Loading và Indexing, giảm thiểu tối đa hiện tượng N+1 query trên mobile.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="proj-card-footer">
+                                    <span class="repo-link-btn"><i class="fas fa-folder-open"></i> Local Path: <code>F:\EXE101\ShootMatch</code></span>
+                                </div>
+                            </div>
+
+                            <!-- Project 3: BloodLine DNA Platform (SWP391) -->
+                            <div class="project-detail-card">
+                                <div class="proj-card-header">
+                                    <div class="proj-title-area">
+                                        <h4>BloodLine DNA Platform (SWP391)</h4>
+                                        <span class="proj-badge role-badge">Frontend Lead</span>
+                                    </div>
+                                    <div class="proj-tech-badges">
+                                        <span class="tech-tag">Vite & Node.js</span>
+                                        <span class="tech-tag">ASP.NET Core</span>
+                                        <span class="tech-tag">SQL Server</span>
+                                        <span class="tech-tag">GitHub Actions</span>
+                                    </div>
+                                    <p class="proj-summary">Nền tảng thương mại sinh học tiên tiến chuyên phân phối Kit xét nghiệm DNA tại nhà. Tích hợp hệ thống quản trị hồ sơ bệnh án bảo mật cao, giúp tra cứu kết quả phân tích di truyền, nhóm máu và đánh giá rủi ro sức khỏe.</p>
+                                </div>
+                                
+                                <div class="proj-card-body">
+                                    <div class="body-column">
+                                        <h5 class="section-title"><i class="fas fa-sitemap"></i> Kiến trúc Nền tảng (Platform Architecture)</h5>
+                                        <ul>
+                                            <li><strong>Hệ sinh thái Phân tích Di truyền & Thương mại Sinh học:</strong> Dự án giải quyết nhu cầu khắt khe về bản quyền hệ thống y tế cá nhân. Tích hợp phân hệ E-commerce để phân phối Kit xét nghiệm máu/DNA tại nhà, kết nối đồng bộ với phân hệ quản trị hồ sơ bệnh án, nơi người dùng có thể tra cứu và nhận kết quả phân tích gen trực tuyến (Ancestry, Traits, Health risks).</li>
+                                            <li><strong>Giao diện Hiệu suất Siêu tốc (Vite/Node.js):</strong> Tách biệt hoàn toàn Frontend theo chuẩn SPA. Tận dụng Vite engine để tối ưu hóa quá trình build và HMR, kết hợp kiến trúc UI hiện đại nhằm xử lý mượt mà khối lượng dữ liệu bảng biểu/biểu đồ di truyền học khổng lồ ở phía client.</li>
+                                            <li><strong>Bảo mật API Đa luồng (ASP.NET Core):</strong> Xây dựng Backend nguyên khối vững chắc (Monolithic) nhưng đảm bảo khả năng mở rộng. Thiết lập cơ chế bảo mật JWT nâng cao kết hợp <strong>Google OAuth 2.0</strong>, mã hóa dữ liệu gen nhạy cảm và hệ thống khôi phục mật khẩu (Password Recovery) bằng email xác thực.</li>
+                                        </ul>
+                                    </div>
+                                    <div class="body-column">
+                                        <h5 class="section-title"><i class="fas fa-server"></i> DevOps & Tích hợp Liên tục</h5>
+                                        <ul>
+                                            <li><strong>Tự động hóa CI/CD (GitHub Actions):</strong> Chuẩn hóa toàn bộ vòng đời phát triển phần mềm bằng YAML workflows (`ci.yml`). Tự động build, chạy test và deploy code mới lên server mỗi khi có thay đổi trên branch chính, giảm thiểu tuyệt đối sai sót thủ công của con người (Zero-downtime deployment orientation).</li>
+                                            <li><strong>Tài liệu kỹ thuật Sống động:</strong> Tích hợp sâu Swagger/OpenAPI tiêu chuẩn công nghiệp vào ASP.NET, tự động hóa việc xuất tài liệu giao tiếp API cho team Frontend làm việc độc lập.</li>
+                                            <li><strong>Bảo vệ Dữ liệu Y tế (Data Privacy):</strong> Tuân thủ nghiêm ngặt các tiêu chuẩn về mã hóa dữ liệu nhạy cảm (gen, nhóm máu). Hệ thống database (SQL Server) được cấu hình bảo mật ở cấp độ cao nhất, phòng ngừa SQL Injection, XSS và ngăn chặn truy cập trái phép vào các báo cáo xét nghiệm.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="proj-card-footer">
+                                    <span class="repo-link-btn"><i class="fas fa-folder-open"></i> Local Path: <code>F:\SWP</code></span>
+                                </div>
+                            </div>
+
+<!-- Project 4: PE Evaluation Tool (Exam Engine) -->
                             <div class="project-detail-card">
                                 <div class="proj-card-header">
                                     <div class="proj-title-area">
@@ -381,116 +499,7 @@
                                 </div>
                             </div>
 
-                            <!-- Project 2: OJT Laboratory Management System -->
-                            <div class="project-detail-card">
-                                <div class="proj-card-header">
-                                    <div class="proj-title-area">
-                                        <h4>OJT Laboratory & Warehouse System</h4>
-                                        <span class="proj-badge role-badge">DevOps Engineer</span>
-                                    </div>
-                                    <div class="proj-tech-badges">
-                                        <span class="tech-tag">Microservices</span>
-                                        <span class="tech-tag">Nginx Gateway</span>
-                                        <span class="tech-tag">PostgreSQL</span>
-                                        <span class="tech-tag">Docker Container</span>
-                                    </div>
-                                    <p class="proj-summary">Hệ thống quản lý phòng thí nghiệm và vật tư thiết bị kho bãi phân tán sử dụng kiến trúc đa dịch vụ.</p>
-                                </div>
-                                
-                                <div class="proj-card-body">
-                                    <div class="body-column">
-                                        <h5 class="section-title"><i class="fas fa-sitemap"></i> Kiến trúc Hệ thống (Architecture)</h5>
-                                        <ul>
-                                            <li><strong>Mô hình Microservices phân rã:</strong> Hệ thống bao gồm 5 core services chạy biệt lập: <em>IAM_Service</em> (Định danh), <em>Laboratory_Service</em>, <em>WareHouse_Service</em>, <em>Monitoring_Service</em> và <em>Simulator_Service</em>.</li>
-                                            <li><strong>Nginx Reverse Proxy Gateway:</strong> Sử dụng Nginx làm API Gateway định tuyến tập trung, cấu hình port-mapping và cân bằng tải các request từ Client xuống các microservices tương ứng.</li>
-                                        </ul>
-                                    </div>
-                                    <div class="body-column">
-                                        <h5 class="section-title"><i class="fas fa-server"></i> Triển khai & Hạ tầng (DevOps & Infra)</h5>
-                                        <ul>
-                                            <li><strong>Đóng gói Docker Compose:</strong> Quản lý đa container và thiết lập cross-container networking thông qua file `.env`, `docker-compose.yml` và `docker-compose.override.yml`.</li>
-                                            <li><strong>PgAdmin & PostgreSQL cluster:</strong> Cấu hình database PostgreSQL biệt lập cho từng service, đồng bộ schema thông qua các script migration (`create_migrations_dev.bat`, `update_databases_prod.bat`).</li>
-                                        </ul>
-                                    </div>
-                                </div>
-                                <div class="proj-card-footer">
-                                    <span class="repo-link-btn"><i class="fas fa-folder-open"></i> Local Path: <code>G:\OJT\Deploy</code></span>
-                                </div>
-                            </div>
-
-                            <!-- Project 3: ShootMatch Booking Platform -->
-                            <div class="project-detail-card">
-                                <div class="proj-card-header">
-                                    <div class="proj-title-area">
-                                        <h4>ShootMatch Matchmaking Platform (EXE101)</h4>
-                                        <span class="proj-badge role-badge">DevOps & Backend Lead</span>
-                                    </div>
-                                    <div class="proj-tech-badges">
-                                        <span class="tech-tag">React Native</span>
-                                        <span class="tech-tag">ASP.NET Backend</span>
-                                        <span class="tech-tag">GeoSQL Querying</span>
-                                        <span class="tech-tag">SQL Server</span>
-                                    </div>
-                                    <p class="proj-summary">Ứng dụng di động tìm kiếm đối thủ và đặt lịch sân đấu thể thao dựa trên vị trí địa lý của người dùng.</p>
-                                </div>
-                                
-                                <div class="proj-card-body">
-                                    <div class="body-column">
-                                        <h5 class="section-title"><i class="fas fa-sitemap"></i> Kiến trúc Hệ thống (Architecture)</h5>
-                                        <ul>
-                                            <li><strong>Booking Matching Platform:</strong> Ứng dụng đặt sân và ghép cặp đấu thể thao thời gian thực cho cộng đồng.</li>
-                                            <li><strong>REST API Design:</strong> Thiết kế hệ thống endpoints bảo mật phục vụ xác thực người dùng, thanh toán sân bãi và tìm kiếm đối thủ.</li>
-                                        </ul>
-                                    </div>
-                                    <div class="body-column">
-                                        <h5 class="section-title"><i class="fas fa-server"></i> Triển khai & Hạ tầng (DevOps & Infra)</h5>
-                                        <ul>
-                                            <li><strong>Vận hành GeoSQL:</strong> Viết các query không gian (Geo-spatial query) trên SQL Server để tính toán khoảng cách định vị sân đấu gần nhất cho thiết bị di động.</li>
-                                        </ul>
-                                    </div>
-                                </div>
-                                <div class="proj-card-footer">
-                                    <span class="repo-link-btn"><i class="fas fa-folder-open"></i> Local Path: <code>F:\EXE101\ShootMatch</code></span>
-                                </div>
-                            </div>
-
-                            <!-- Project 4: SWP391 Team Collaboration Platform -->
-                            <div class="project-detail-card">
-                                <div class="proj-card-header">
-                                    <div class="proj-title-area">
-                                        <h4>SWP391 Team Collaboration Platform</h4>
-                                        <span class="proj-badge role-badge">Frontend Lead</span>
-                                    </div>
-                                    <div class="proj-tech-badges">
-                                        <span class="tech-tag">React JS</span>
-                                        <span class="tech-tag">Redux Toolkit</span>
-                                        <span class="tech-tag">TailwindCSS</span>
-                                        <span class="tech-tag">RESTful API</span>
-                                    </div>
-                                    <p class="proj-summary">Nền tảng cộng tác nhóm, quản lý công việc và đồng bộ hóa tiến độ đồ án dành cho sinh viên đại học.</p>
-                                </div>
-                                
-                                <div class="proj-card-body">
-                                    <div class="body-column">
-                                        <h5 class="section-title"><i class="fas fa-sitemap"></i> Kiến trúc Hệ thống (Architecture)</h5>
-                                        <ul>
-                                            <li><strong>Team Collaboration Platform:</strong> Website hỗ trợ học tập và quản lý nhóm dự án cho sinh viên FPT University.</li>
-                                            <li><strong>State Management:</strong> Sử dụng Redux Toolkit để quản lý trạng thái luồng dữ liệu (tasks, notifications, chat logs) xuyên suốt ứng dụng.</li>
-                                        </ul>
-                                    </div>
-                                    <div class="body-column">
-                                        <h5 class="section-title"><i class="fas fa-server"></i> Triển khai & Hạ tầng (DevOps & Infra)</h5>
-                                        <ul>
-                                            <li><strong>Responsive & Optimization:</strong> Áp dụng Tailwind CSS và Flexbox/Grid thiết kế giao diện tương thích tốt trên di động, tối ưu bundle size khi deploy.</li>
-                                        </ul>
-                                    </div>
-                                </div>
-                                <div class="proj-card-footer">
-                                    <span class="repo-link-btn"><i class="fas fa-folder-open"></i> Local Path: <code>F:\SWP</code></span>
-                                </div>
-                            </div>
-
-                            <!-- Project 5: Other Projects (Collapsible Wrapper) -->
+<!-- Project 5: Other Projects (Collapsible Wrapper) -->
                             <div class="project-detail-card other-projects-card">
                                 <div class="proj-card-header">
                                     <div class="proj-title-area">
@@ -600,12 +609,181 @@
                                 </div>
                             </div>
 
-                        </div>
+                                                    </div>
                     </div>
                 </div>
 
 
-                <!-- Component 3: Connect Endpoint (Pastel Pink Dual-Layer) -->
+                <!-- Component 3: Career Path (Pastel Purple Dual-Layer) -->
+                <div class="journey-component card-pastel-purple" id="comp-career">
+                    <!-- Layer 1: Ambient Halo Glow Layer -->
+                    <div class="component-glow-layer"></div>
+
+                    <!-- Layer 2: Ultra-Crisp Solid-Glass Core Canvas -->
+                    <div class="component-inner-canvas">
+                        <div class="comp-header-deck">
+                            <div class="comp-terminal-dots">
+                                <span class="dot red"></span>
+                                <span class="dot yellow"></span>
+                                <span class="dot green"></span>
+                            </div>
+                            <span class="comp-tag">03 // CAREER MILESTONES & ROADMAP</span>
+                            <span class="comp-status-badge"><i class="fas fa-route"></i> Verified Trajectory</span>
+                        </div>
+
+                        <h2 class="comp-heading">Lộ Trình Sự Nghiệp & Học Thuật</h2>
+                        <p class="comp-desc">Hành trình tôi đã tôi luyện tư duy thuật toán, thực chiến các dự án hệ thống lớn và phát triển tại môi trường doanh nghiệp:</p>
+                        
+                        <div class="career-timeline-container">
+                            <div class="career-timeline-track">
+                                
+                                <!-- Milestone 1: 2022 Foundation -->
+                                <div class="career-timeline-item">
+                                    <div class="milestone-indicator">
+                                        <div class="pulse-ring"></div>
+                                        <i class="fas fa-graduation-cap"></i>
+                                    </div>
+                                    <div class="milestone-card">
+                                        <div class="milestone-header">
+                                            <div class="milestone-period">
+                                                <i class="fas fa-calendar-alt"></i> 2022 — Khởi đầu
+                                            </div>
+                                            <span class="milestone-badge badge-academic">Foundation & Problem Solving</span>
+                                        </div>
+                                        <h3 class="milestone-title">Đại học FPT TP.HCM — Kỹ thuật Phần mềm (SE)</h3>
+                                        <div class="milestone-org">
+                                            <i class="fas fa-university"></i> Chuyên ngành Kỹ thuật Phần mềm (Software Engineering)
+                                        </div>
+                                        <p class="milestone-desc">
+                                            Xây dựng nền móng tư duy lập trình vững chắc từ những ngày đầu. Chú trọng thuật toán, cấu trúc dữ liệu và khả năng giải quyết bài toán phức tạp.
+                                        </p>
+                                        <ul class="milestone-highlights">
+                                            <li><strong>Đấu trường UCPC:</strong> Tham gia cuộc thi lập trình sinh viên cấp trường (UCPC - University Collegiate Programming Contest), rèn luyện kỹ năng phân tích thuật toán dưới áp lực thời gian.</li>
+                                            <li><strong>Luyện tập HackerRank:</strong> Tích cực giải thuật toán và cấu trúc dữ liệu trên nền tảng HackerRank, tối ưu độ phức tạp Big-O (Time & Space Complexity).</li>
+                                            <li><strong>Nền tảng hướng đối tượng:</strong> Làm chủ tư duy OOP, C/C++, Java Core và các nguyên lý kiến trúc phần mềm nền tảng.</li>
+                                        </ul>
+                                        <div class="milestone-tags">
+                                            <span class="m-tag">C/C++</span>
+                                            <span class="m-tag">Java Core</span>
+                                            <span class="m-tag">Data Structures & Algo</span>
+                                            <span class="m-tag">UCPC Contest</span>
+                                            <span class="m-tag">HackerRank</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Milestone 2: 2023 - 2024 Project Phase -->
+                                <div class="career-timeline-item">
+                                    <div class="milestone-indicator">
+                                        <div class="pulse-ring"></div>
+                                        <i class="fas fa-cubes"></i>
+                                    </div>
+                                    <div class="milestone-card">
+                                        <div class="milestone-header">
+                                            <div class="milestone-period">
+                                                <i class="fas fa-calendar-alt"></i> 2023 — 2024
+                                            </div>
+                                            <span class="milestone-badge badge-project">System Architecture & Production</span>
+                                        </div>
+                                        <h3 class="milestone-title">Chinh Chiến Đồ Án Chuyên Ngành Quy Mô Lớn</h3>
+                                        <div class="milestone-org">
+                                            <i class="fas fa-laptop-code"></i> FPT University Major Projects (SWP391, EXE101, PRN232)
+                                        </div>
+                                        <p class="milestone-desc">
+                                            Chuyển dịch mạnh mẽ từ tư duy code thuần sang thiết kế kiến trúc hệ thống, phân rã Microservices, triển khai API thời gian thực và tự động hóa CI/CD.
+                                        </p>
+                                        <ul class="milestone-highlights">
+                                            <li><strong>BloodLine DNA Platform (SWP391):</strong> Đảm nhận vai trò Frontend Lead kết nối Backend .NET Core và thiết lập CI/CD GitHub Actions cho hệ thống E-commerce di truyền học.</li>
+                                            <li><strong>ShootMatch Platform (EXE101):</strong> Đảm nhiệm Mobile, Web, Backend & DevOps với kiến trúc GraphQL, Real-time SignalR và thuật toán vị trí địa lý GeoSQL.</li>
+                                            <li><strong>PE Exam Engine:</strong> Thiết kế công cụ chấm thi cô lập bằng Docker Container Sandbox, kiến trúc DDD và hàng đợi thông điệp RabbitMQ.</li>
+                                        </ul>
+                                        <div class="milestone-tags">
+                                            <span class="m-tag">.NET 8 Core</span>
+                                            <span class="m-tag">React Native</span>
+                                            <span class="m-tag">GraphQL</span>
+                                            <span class="m-tag">SignalR</span>
+                                            <span class="m-tag">Docker Compose</span>
+                                            <span class="m-tag">CI/CD Workflows</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Milestone 3: OJT Internship -->
+                                <div class="career-timeline-item">
+                                    <div class="milestone-indicator">
+                                        <div class="pulse-ring"></div>
+                                        <i class="fas fa-building"></i>
+                                    </div>
+                                    <div class="milestone-card">
+                                        <div class="milestone-header">
+                                            <div class="milestone-period">
+                                                <i class="fas fa-briefcase"></i> OJT Internship — 2 Tháng
+                                            </div>
+                                            <span class="milestone-badge badge-corp">Enterprise Software Experience</span>
+                                        </div>
+                                        <h3 class="milestone-title">Thực Tập Sinh Backend (BE Developer)</h3>
+                                        <div class="milestone-org">
+                                            <i class="fas fa-building"></i> FPT Software
+                                        </div>
+                                        <p class="milestone-desc">
+                                            Trực tiếp hòa nhập vào guồng quay phát triển phần mềm chuẩn doanh nghiệp, làm việc trong dự án thực tế với quy trình nghiêm ngặt và tiêu chuẩn bảo mật khắt khe.
+                                        </p>
+                                        <ul class="milestone-highlights">
+                                            <li><strong>Phát triển Backend chuyên sâu:</strong> Xây dựng và bảo trì các API dịch vụ, tối ưu hóa câu lệnh cơ sở dữ liệu PostgreSQL và đảm bảo tính toàn vẹn dữ liệu.</li>
+                                            <li><strong>Quy trình Agile / Scrum:</strong> Tham gia Daily standup, Sprint planning, Code review chuẩn mực theo phong cách Enterprise.</li>
+                                            <li><strong>Microservices & DevOps:</strong> Tiếp cận giải pháp điều phối hạ tầng Nginx Gateway, Docker containerization và quản trị cơ sở dữ liệu phân tán.</li>
+                                        </ul>
+                                        <div class="milestone-tags">
+                                            <span class="m-tag">FPT Software</span>
+                                            <span class="m-tag">Backend Engineer</span>
+                                            <span class="m-tag">Enterprise Agile</span>
+                                            <span class="m-tag">Code Review Standards</span>
+                                            <span class="m-tag">PostgreSQL Cluster</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Milestone 4: Present & Future -->
+                                <div class="career-timeline-item">
+                                    <div class="milestone-indicator">
+                                        <div class="pulse-ring"></div>
+                                        <i class="fas fa-rocket"></i>
+                                    </div>
+                                    <div class="milestone-card">
+                                        <div class="milestone-header">
+                                            <div class="milestone-period">
+                                                <i class="fas fa-flag-checkered"></i> Hiện tại (2025 — 2026)
+                                            </div>
+                                            <span class="milestone-badge badge-launch">Ready for Opportunities</span>
+                                        </div>
+                                        <h3 class="milestone-title">Chuẩn Bị Tốt Nghiệp & Sẵn Sàng Bứt Phá</h3>
+                                        <div class="milestone-org">
+                                            <i class="fas fa-user-graduate"></i> Kỹ sư Kỹ thuật Phần mềm (Software Engineer)
+                                        </div>
+                                        <p class="milestone-desc">
+                                            Hoàn tất chương trình cử nhân tại Đại học FPT với hành trang kỹ thuật toàn diện từ tư duy thuật toán, kiến trúc hệ thống phân tán đến trải nghiệm doanh nghiệp thực tế.
+                                        </p>
+                                        <ul class="milestone-highlights">
+                                            <li><strong>Mục tiêu nghề nghiệp:</strong> Sẵn sàng gia nhập các đội ngũ kỹ thuật công nghệ cao với vai trò <strong>Backend Engineer / Software Engineer / DevOps Junior</strong>.</li>
+                                            <li><strong>Thế mạnh cạnh tranh:</strong> Khả năng độc lập thiết kế kiến trúc Clean Architecture/DDD, triển khai Microservices, làm chủ Docker/CI-CD và tư duy giải quyết vấn đề nhanh nhạy.</li>
+                                        </ul>
+                                        <div class="milestone-tags">
+                                            <span class="m-tag">Ready to Work</span>
+                                            <span class="m-tag">Backend Engineer</span>
+                                            <span class="m-tag">DevOps Practitioner</span>
+                                            <span class="m-tag">Continuous Learner</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+
+                <!-- Component 4: Connect Endpoint (Pastel Pink Dual-Layer) -->
                 <div class="journey-component card-pastel-pink" id="comp-contact">
                     <!-- Layer 1: Ambient Halo Glow Layer -->
                     <div class="component-glow-layer"></div>
@@ -618,7 +796,7 @@
                                 <span class="dot yellow"></span>
                                 <span class="dot green"></span>
                             </div>
-                            <span class="comp-tag">03 // SECURE CONTACT & MESSAGE QUEUE</span>
+                            <span class="comp-tag">04 // SECURE CONTACT & MESSAGE QUEUE</span>
                             <span class="comp-status-badge"><i class="fas fa-shield-alt"></i> SSL Verified</span>
                         </div>
 

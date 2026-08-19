@@ -1059,6 +1059,10 @@ body {
     background: linear-gradient(135deg, rgba(219, 39, 119, 0.5) 0%, rgba(168, 85, 247, 0.4) 50%, rgba(244, 63, 94, 0.35) 100%);
 }
 
+.card-pastel-purple .component-glow-layer {
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.25) 0%, rgba(139, 92, 246, 0.15) 50%, rgba(192, 132, 252, 0.1) 100%);
+}
+
 /* Layer 2: Ultra-Crisp Solid-Glass Core Canvas Tinted Harmoniously */
 .card-pastel-blue .component-inner-canvas {
     background: linear-gradient(145deg, #f0f7fe 0%, #e3effa 100%);
@@ -1068,6 +1072,11 @@ body {
 .card-pastel-green .component-inner-canvas {
     background: linear-gradient(145deg, #edf7f0 0%, #dff2e4 100%);
     border: 2px solid #d1fae5;
+}
+
+.card-pastel-purple .component-inner-canvas {
+    background: linear-gradient(145deg, #f7f4fe 0%, #efeaff 100%);
+    border: 2px solid #e9d5ff;
 }
 
 .card-pastel-pink .component-inner-canvas {
@@ -1138,7 +1147,13 @@ body {
 
 .card-pastel-blue .comp-status-badge { color: #0284c7; }
 .card-pastel-green .comp-status-badge { color: #16a34a; }
+.card-pastel-purple .comp-status-badge { color: #7c3aed; }
 .card-pastel-pink .comp-status-badge { color: #db2777; }
+
+.card-pastel-purple .comp-tag,
+.card-pastel-purple h2 {
+    color: #6b21a8;
+}
 
 /* Headings & Descriptions */
 .comp-heading {
@@ -1961,7 +1976,6 @@ footer p {
     padding: 2rem;
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
     transition: all 0.3s ease;
     backdrop-filter: blur(5px);
 }
@@ -2262,4 +2276,261 @@ footer p {
 /* Other projects card — single column full width */
 .proj-card-body.other-proj-body {
     grid-template-columns: 1fr;
+}
+
+/* ========================================================
+   CAREER PATH ROADMAP (CYBER-PASTEL TIMELINE)
+   ======================================================== */
+.career-timeline-container {
+    position: relative;
+    margin-top: 2rem;
+    padding: 0.5rem 0 1rem;
+    width: 100%;
+}
+
+.career-timeline-track {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2.2rem;
+}
+
+/* Glowing connecting spine line */
+.career-timeline-track::before {
+    content: '';
+    position: absolute;
+    left: 28px;
+    top: 28px;
+    bottom: 28px;
+    width: 3px;
+    background: linear-gradient(180deg, #c084fc 0%, #a855f7 35%, #7c3aed 70%, #6366f1 100%);
+    border-radius: 4px;
+    box-shadow: 0 0 8px rgba(168, 85, 247, 0.25);
+    z-index: 1;
+}
+
+.career-timeline-item {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 1.8rem;
+    z-index: 2;
+}
+
+/* Interactive Milestone Indicator */
+.milestone-indicator {
+    position: relative;
+    flex-shrink: 0;
+    width: 58px;
+    height: 58px;
+    border-radius: 18px;
+    background: #ffffff;
+    border: 2px solid #ddd6fe;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #7c3aed;
+    font-size: 1.35rem;
+    box-shadow: 0 10px 25px rgba(147, 51, 234, 0.1), inset 0 2px 0 rgba(255, 255, 255, 0.9);
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.career-timeline-item:hover .milestone-indicator {
+    transform: scale(1.1) rotate(6deg);
+    background: linear-gradient(135deg, #a855f7, #7c3aed);
+    color: #ffffff;
+    border-color: #a855f7;
+    box-shadow: 0 12px 30px rgba(124, 58, 237, 0.25);
+}
+
+.milestone-indicator .pulse-ring {
+    position: absolute;
+    inset: -5px;
+    border-radius: 22px;
+    border: 1.5px dashed rgba(168, 85, 247, 0.3);
+    animation: rotateRing 14s linear infinite;
+}
+
+@keyframes rotateRing {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Milestone Card Content */
+.milestone-card {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid rgba(221, 214, 254, 0.75);
+    border-radius: 20px;
+    padding: 1.6rem 1.8rem;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 30px rgba(107, 33, 168, 0.04);
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.career-timeline-item:hover .milestone-card {
+    background: rgba(255, 255, 255, 0.95);
+    transform: translateY(-3px);
+    border-color: #a855f7;
+    box-shadow: 0 15px 35px rgba(124, 58, 237, 0.12);
+}
+
+.milestone-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-bottom: 0.75rem;
+}
+
+.milestone-period {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-code);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #7c3aed;
+    background: rgba(237, 233, 254, 0.85);
+    padding: 0.35rem 0.85rem;
+    border-radius: 20px;
+    border: 1px solid #ddd6fe;
+    letter-spacing: 0.03em;
+}
+
+.milestone-badge {
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    letter-spacing: 0.05em;
+}
+
+.milestone-badge.badge-academic {
+    background: #eff6ff;
+    color: #2563eb;
+    border: 1px solid #bfdbfe;
+}
+
+.milestone-badge.badge-project {
+    background: #ecfdf5;
+    color: #059669;
+    border: 1px solid #a7f3d0;
+}
+
+.milestone-badge.badge-corp {
+    background: #fdf4ff;
+    color: #c026d3;
+    border: 1px solid #f5d0fe;
+}
+
+.milestone-badge.badge-launch {
+    background: linear-gradient(135deg, #8b5cf6, #ec4899);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(236, 72, 153, 0.25);
+}
+
+.milestone-title {
+    font-family: var(--font-heading);
+    font-size: 1.18rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 0.3rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.milestone-org {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #6b21a8;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.milestone-desc {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 0.9rem;
+}
+
+.milestone-highlights {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.milestone-highlights li {
+    position: relative;
+    padding-left: 1.3rem;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.55;
+}
+
+.milestone-highlights li::before {
+    content: '▹';
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #a855f7;
+    font-weight: 800;
+    font-size: 1.1rem;
+    line-height: 1.3;
+}
+
+.milestone-highlights li strong {
+    color: var(--text-primary);
+}
+
+.milestone-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.milestone-tags .m-tag {
+    font-family: var(--font-code);
+    font-size: 0.72rem;
+    font-weight: 600;
+    background: #ffffff;
+    color: #4b5563;
+    padding: 0.25rem 0.65rem;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    transition: all 0.2s ease;
+}
+
+.career-timeline-item:hover .milestone-tags .m-tag {
+    border-color: #ddd6fe;
+    color: #6d28d9;
+    background: #faf5ff;
+}
+
+@media (max-width: 768px) {
+    .career-timeline-track::before {
+        left: 20px;
+    }
+    .milestone-indicator {
+        width: 44px;
+        height: 44px;
+        font-size: 1.1rem;
+        border-radius: 14px;
+    }
+    .career-timeline-item {
+        gap: 1rem;
+    }
+    .milestone-card {
+        padding: 1.2rem;
+    }
 }

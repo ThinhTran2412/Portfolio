@@ -94,10 +94,11 @@ function initFlightJourney() {
         const cards = [
             document.getElementById('comp-skills'),
             document.getElementById('comp-deploy'),
+            document.getElementById('comp-career'),
             document.getElementById('comp-contact')
         ];
         
-        // Calculate start and end Y coordinates of the 3 cards relative to wrapper top
+        // Calculate start and end Y coordinates of the 4 cards relative to wrapper top
         const y1_start = cards[0] ? cards[0].offsetTop + canvasPadding : 200 + canvasPadding;
         const y1_end = cards[0] ? y1_start + cards[0].offsetHeight : 450 + canvasPadding;
 
@@ -105,25 +106,23 @@ function initFlightJourney() {
         const y2_end = cards[1] ? y2_start + cards[1].offsetHeight : 900 + canvasPadding;
 
         const y3_start = cards[2] ? cards[2].offsetTop + canvasPadding : 1000 + canvasPadding;
-        const y3_end = cards[2] ? y3_start + cards[2].offsetHeight : 1300 + canvasPadding;
+        const y3_end = cards[2] ? y3_start + cards[2].offsetHeight : 1400 + canvasPadding;
+
+        const y4_start = cards[3] ? cards[3].offsetTop + canvasPadding : 1500 + canvasPadding;
+        const y4_end = cards[3] ? y4_start + cards[3].offsetHeight : 1800 + canvasPadding;
         
         // Shift checkpoints Y down by 40px to align with title text below top border-radius/padding
         const y1_checkpoint = y1_start + 40;
         const y2_checkpoint = y2_start + 40;
         const y3_checkpoint = y3_start + 40;
+        const y4_checkpoint = y4_start + 40;
 
         // Gaps height relative to the shifted checkpoints
         const gap1 = y2_checkpoint - y1_end;
         const gap2 = y3_checkpoint - y2_end;
+        const gap3 = y4_checkpoint - y3_end;
 
-        // Path Design:
-        // - Straight down to Stop 1 (y1_checkpoint) at X=70
-        // - Straight down inside Card 1 (y1_checkpoint -> y1_end)
-        // - Loop in gap 1 (y1_end -> y2_checkpoint) bulging left (X=5)
-        // - Straight down inside Card 2 (y2_checkpoint -> y2_end)
-        // - Loop in gap 2 (y2_end -> y3_checkpoint) bulging left (X=5)
-        // - Straight down inside Card 3 (y3_checkpoint -> y3_end)
-        // - Straight down to canvas end at X=70
+        // Path Design across 4 components
         const pathData = `
             M 70 ${canvasPadding}
             L 70 ${y1_checkpoint}
@@ -132,6 +131,8 @@ function initFlightJourney() {
             L 70 ${y2_end}
             C 5 ${y2_end + gap2 * 0.2}, 5 ${y2_end + gap2 * 0.8}, 70 ${y3_checkpoint}
             L 70 ${y3_end}
+            C 5 ${y3_end + gap3 * 0.2}, 5 ${y3_end + gap3 * 0.8}, 70 ${y4_checkpoint}
+            L 70 ${y4_end}
             L 70 ${h - canvasPadding}
         `.replace(/\s+/g, ' ').trim();
         
@@ -139,24 +140,36 @@ function initFlightJourney() {
         pathFg.setAttribute('d', pathData);
         
         // Place checkpoints exactly at the shifted Y coords (X=70)
-        document.getElementById('dot-skills').setAttribute('cx', 70);
-        document.getElementById('dot-skills').setAttribute('cy', y1_checkpoint);
+        if (document.getElementById('dot-skills')) {
+            document.getElementById('dot-skills').setAttribute('cx', 70);
+            document.getElementById('dot-skills').setAttribute('cy', y1_checkpoint);
+        }
         
-        document.getElementById('dot-deploy').setAttribute('cx', 70);
-        document.getElementById('dot-deploy').setAttribute('cy', y2_checkpoint);
+        if (document.getElementById('dot-deploy')) {
+            document.getElementById('dot-deploy').setAttribute('cx', 70);
+            document.getElementById('dot-deploy').setAttribute('cy', y2_checkpoint);
+        }
+
+        if (document.getElementById('dot-career')) {
+            document.getElementById('dot-career').setAttribute('cx', 70);
+            document.getElementById('dot-career').setAttribute('cy', y3_checkpoint);
+        }
         
-        document.getElementById('dot-contact').setAttribute('cx', 70);
-        document.getElementById('dot-contact').setAttribute('cy', y3_checkpoint);
+        if (document.getElementById('dot-contact')) {
+            document.getElementById('dot-contact').setAttribute('cx', 70);
+            document.getElementById('dot-contact').setAttribute('cy', y4_checkpoint);
+        }
         
         // Save trigger positions
         window.journeyCheckpoints = [
             { id: 'dot-skills', compId: 'comp-skills', y: y1_checkpoint, activeColor: '#0ea5e9' },
             { id: 'dot-deploy', compId: 'comp-deploy', y: y2_checkpoint, activeColor: '#22c55e' },
-            { id: 'dot-contact', compId: 'comp-contact', y: y3_checkpoint, activeColor: '#db2777' }
+            { id: 'dot-career', compId: 'comp-career', y: y3_checkpoint, activeColor: '#8b5cf6' },
+            { id: 'dot-contact', compId: 'comp-contact', y: y4_checkpoint, activeColor: '#db2777' }
         ];
 
         // Export these values for color triggers in updateFlight
-        window.yCoords = { y1_checkpoint, y1_end, y2_checkpoint, y2_end, y3_checkpoint, y3_end };
+        window.yCoords = { y1_checkpoint, y1_end, y2_checkpoint, y2_end, y3_checkpoint, y3_end, y4_checkpoint, y4_end };
 
         // Render dynamic landscape images along the flight track gaps and margins
         const landscapeGroup = document.getElementById('landscape-group');
@@ -190,9 +203,12 @@ function initFlightJourney() {
             
             // Add staggered icons along straight path 2 (Projects)
             addStraightScenery(y2_checkpoint, y2_end, ['icons8-city-96.png', 'icons8-school-96.png', 'icons8-highway-96.png', 'icons8-skyscrapers-96.png']);
+
+            // Add staggered icons along straight path 3 (Career Path)
+            addStraightScenery(y3_checkpoint, y3_end, ['icons8-school-96.png', 'icons8-city-96.png']);
             
-            // Add staggered icons along straight path 3 (Contact)
-            addStraightScenery(y3_checkpoint, y3_end, ['icons8-theme-park-96.png', 'icons8-lake-96.png']);
+            // Add staggered icons along straight path 4 (Contact)
+            addStraightScenery(y4_checkpoint, y4_end, ['icons8-theme-park-96.png', 'icons8-lake-96.png']);
             
             elements.forEach(el => {
                 const img = document.createElementNS('http://www.w3.org/2000/svg', 'image');
@@ -248,12 +264,14 @@ function initFlightJourney() {
         pathFg.style.strokeDashoffset = pathLength - distance;
 
         // 3. Dynamic color transition for path & plane glow based on exact checkpoint Y values
-        const coords = window.yCoords || { y2_checkpoint: 500, y3_checkpoint: 1000 };
+        const coords = window.yCoords || { y2_checkpoint: 500, y3_checkpoint: 1000, y4_checkpoint: 1500 };
         let activeColor = '#0ea5e9';
         if (point.y < coords.y2_checkpoint) {
             activeColor = '#0ea5e9'; // Skills - Sky Blue
         } else if (point.y >= coords.y2_checkpoint && point.y < coords.y3_checkpoint) {
             activeColor = '#22c55e'; // Deploy/Projects - Green
+        } else if (point.y >= coords.y3_checkpoint && point.y < coords.y4_checkpoint) {
+            activeColor = '#8b5cf6'; // Career - Purple
         } else {
             activeColor = '#db2777'; // Contact - Pink
         }
@@ -342,10 +360,11 @@ function syncNavActive(pct) {
     if (navLinks.length === 0) return;
 
     let activeIdx = 0;
-    if (pct < 0.15) activeIdx = 0; // Genesis (Hero)
-    else if (pct >= 0.15 && pct < 0.45) activeIdx = 1; // Skills Accordion
-    else if (pct >= 0.45 && pct < 0.8) activeIdx = 2; // Deployments/Projects Showcase
-    else activeIdx = 3; // Contact Endpoint
+    if (pct < 0.12) activeIdx = 0; // Genesis (Hero)
+    else if (pct >= 0.12 && pct < 0.35) activeIdx = 1; // Skills Accordion
+    else if (pct >= 0.35 && pct < 0.62) activeIdx = 2; // Deployments/Projects Showcase
+    else if (pct >= 0.62 && pct < 0.86) activeIdx = 3; // Career Path
+    else activeIdx = 4; // Contact Endpoint
 
     navLinks.forEach((nav, idx) => {
         if (idx === activeIdx) nav.classList.add('active');
